@@ -356,6 +356,69 @@
       ],
       "summary": "A branching interactive story built in Twine, and a design document that breaks down Myst's core loop and redesigns it.",
       "has_page": false
+    },
+    {
+      "title": "3D Pixel Art Template",
+      "slug": "3d-pixel-art-template",
+      "card_size": "featured",
+      "filters": ["tech"],
+      "badge": "Unity 6 · URP",
+      "tags": ["Unity 6 · URP", "Shaders & render features", "Solo", "Tool"],
+      "summary": "A modular Unity 6 / URP toolkit that renders ordinary 3D scenes as crisp **orthographic pixel art**: pixelation, pixel outlines, toon light, palette quantization, cloud shadows and stepped god rays.",
+      "role_line": "**Solo project:** architecture, render features, shaders, editor tools and documentation.",
+      "cover": "/media/3d-pixel-art/god-rays-on.png",
+      "has_page": true,
+      "page": {
+        "eyebrow": "Case study 04 · Tools & tech art · 2026",
+        "hero_image": "/media/3d-pixel-art/god-rays-haze.png",
+        "intro": "A reusable Unity template that turns normal 3D meshes into crisp orthographic pixel art, built as a set of modules you can switch on and off one by one.",
+        "facts": [
+          { "label": "My role", "value": "Solo developer" },
+          { "label": "Engine", "value": "Unity 6 · URP 17 · RenderGraph" },
+          { "label": "Type", "value": "Rendering toolkit / template" },
+          { "label": "Scope", "value": "9 modules · 80+ commits" },
+          { "label": "Dates", "value": "Oct 2026 – ongoing" }
+        ],
+        "overview_title": "3D scenes that read as pixel art",
+        "overview": "The look of 3D pixel art, made popular by artists like t3ssel8r, is more than lowering the resolution. Pixels have to stay still while the camera moves, edges need hand-drawn-looking lines, and lighting has to come in hard steps instead of smooth gradients.\n\nThis template does that on top of **URP's RenderGraph**. Each effect is its own **Scriptable Renderer Feature** with its own settings asset, one-click setup menu and documentation, so a project can take only the pieces it needs.",
+        "feature_media": { "image": "/media/3d-pixel-art/god-rays-off.png", "video": "/media/3d-pixel-art/god-rays-toggle.mp4", "caption": "God rays off, on, then with full volumetric haze." },
+        "did": [
+          "Built the **pixelation stack**: a low-resolution logical buffer, nearest-neighbour upscale, and **volume zones** that blend the pixel size as the camera enters an area.",
+          "Wrote a **pixel camera snap** that locks the camera to the texel grid and passes the leftover sub-pixel offset to the upscale, so pixels never creep while motion stays smooth.",
+          "Added separate, toggleable modules: **pixel outlines, crease shadows, palette quantization with Bayer dither, toon light, light bands for up to 8 lights, cloud shadows and god rays**.",
+          "Made **editor tooling** so other people can use it: one-click setup and repair menus for every module, and an **in-editor wiki** built from the docs.",
+          "Built a ruin-diorama **demo scene** with a WASD/orbit camera to test every feature."
+        ],
+        "decisions": [
+          {
+            "title": "Every effect is its own module",
+            "problem": "A template has to fit other people's projects. One big post-process effect would force them to take everything or nothing.",
+            "decision": "Make each effect its own renderer feature with its own settings, and decouple pixelation from the camera snap through a small offset provider, so neither depends on the other being present.",
+            "outcome": "Any module can be turned off or removed without breaking the rest, and every one has a documented way to do it."
+          },
+          {
+            "title": "Stopping pixel creep",
+            "problem": "Moving an orthographic camera over a low-resolution grid makes the pixels shimmer and crawl, which instantly breaks the pixel-art look.",
+            "decision": "Snap the camera to a view-aligned texel grid and hand the leftover residual to the upscale as a sub-pixel UV shift.",
+            "outcome": "Pixels stay locked in place while the camera still glides smoothly."
+          },
+          {
+            "title": "God rays that look like pixel art",
+            "problem": "Normal volumetric light is soft and blurry. In pixel art, beams should be long, hard-edged and stepped.",
+            "decision": "One fullscreen pass cuts the air into camera-facing slices that contain the sun direction. Each slice reads the sun's shadow map, a canopy and the clouds, and adds one step of sun colour where it's lit. The pass runs before the pixelation downsample.",
+            "outcome": "Hard, stepped shafts that only appear where light lands on visible ground, and that snap to the same pixel grid as the rest of the scene."
+          }
+        ],
+        "gallery": [
+          { "image": "/media/3d-pixel-art/god-rays-off.png", "video": "", "caption": "God rays off: toon light, outlines, light bands and cloud shadows." },
+          { "image": "/media/3d-pixel-art/god-rays-on.png", "video": "", "caption": "God rays on: stepped shafts through the gaps above the frame." },
+          { "image": "/media/3d-pixel-art/god-rays-haze.png", "video": "", "caption": "Full volumetric haze with the beams on top." },
+          { "image": "/media/3d-pixel-art/god-rays-debug.png", "video": "", "caption": "Debug view showing what each light source contributes." }
+        ],
+        "sections": [],
+        "links": [],
+        "tools": ["Unity 6", "URP", "RenderGraph", "HLSL", "Shader Graph", "C#", "Editor tools"]
+      }
     }
   ]
 }
