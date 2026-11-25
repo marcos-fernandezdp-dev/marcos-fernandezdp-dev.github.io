@@ -4,142 +4,217 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marcos Fernández – Technical Game Designer</title>
-<meta name="description" content="Portfolio of Marcos Fernández, technical game designer from Madrid: combat, AI and systems design in Unity and Unreal.">
+<meta name="description" content="Portfolio of Marcos Fernández, technical game designer from Madrid: combat, AI and systems design in Unity/C#. Snackrifice (Steam, Dec 2026), Lingokids.">
+<meta property="og:title" content="Marcos Fernández – Technical Game Designer">
+<meta property="og:description" content="Combat, AI and systems design in Unity/C#. Snackrifice comes to Steam in December 2026.">
+<meta property="og:image" content="https://marcos-fernandezdp-dev.github.io/media/snackrifice/key-art.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="top">
-  <a class="brand" href="#">Marcos Fernández</a>
-  <nav>
-    <a href="#work">Work</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-    <a class="btn small" href="cv/MarcosFernandez-CV-technical-designer.pdf">CV</a>
-  </nav>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#"><i></i>Marcos Fernández</a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="btn" href="cv/MarcosFernandez-CV-technical-designer.pdf">CV</a>
+    </nav>
+  </div>
 </header>
 
 <main>
-<section class="hero">
-  <p class="eyebrow">Technical Game Designer · Madrid</p>
-  <h1>I design the systems that make a game feel alive, and I write the code that runs them.</h1>
-  <p class="lede">Mechanics, combat and core systems in Unity/C#. Technical Game Design Intern at <b>Lingokids</b>, shipping educational games for IPs like The Mandalorian, Sonic and Frozen, and technical designer at <b>Extreme Fire Hazard</b>, whose boss rush <a href="https://store.steampowered.com/app/4637130/Snackrifice/">Snackrifice</a> comes to Steam in December 2026.</p>
-  <div class="cta">
-    <a class="btn" href="#work">See my work</a>
-    <a class="btn ghost" href="cv/MarcosFernandez-CV-technical-designer.pdf">Download CV</a>
+<section class="hero" aria-label="Introduction">
+  <video class="hero-video" src="media/snackrifice/hero-loop.mp4" poster="media/snackrifice/hero-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+  <div class="wrap">
+    <p class="eyebrow mono">Player 01 · Madrid, Spain</p>
+    <h1>Marcos<br>Fernández</h1>
+    <p class="role"><span class="typed" data-words="Technical|Combat|Systems|Gameplay">Technical</span><span class="caret"></span> Game Designer</p>
+    <div class="status">
+      <div><span>Role</span><strong>Technical game design</strong></div>
+      <div><span>Now</span><strong>Intern at Lingokids</strong></div>
+      <div><span>Shipping</span><strong>Snackrifice · Steam, Dec 2026</strong></div>
+      <div><span>Build</span><strong>Unity · C#</strong></div>
+    </div>
+    <div class="cta">
+      <a class="btn" href="#work">▶ View my work</a>
+      <button class="btn ghost" type="button" data-open="recruiter">Recruiter · 60 sec</button>
+    </div>
   </div>
 </section>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>01</b><span>Game coming to Steam in December 2026</span></div>
+    <div class="stat"><b>05+</b><span>Big IPs shipped at Lingokids, from Sonic to The Mandalorian</span></div>
+    <div class="stat"><b>04</b><span>Years designing and programming games</span></div>
+    <div class="stat"><b>03</b><span>Languages: Spanish, French and English</span></div>
+  </div>
+</div>
 
 <section id="work">
-  <h2 class="section">Selected work</h2>
-
-  <article class="project featured">
-    <a class="cover" href="https://store.steampowered.com/app/4637130/Snackrifice/">
-      <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4637130/8245df3df50041aed6332f9d4e2be79418bdc723/header.jpg" alt="Snackrifice key art" loading="lazy">
-    </a>
-    <div class="body">
-      <p class="tags"><span>Unity</span><span>Boss rush</span><span>Steam · Dec 2026</span></p>
-      <h3>Snackrifice</h3>
-      <p>A Titan Souls-inspired boss rush: parry the projectiles of the nine corrupted Old Gods of the North back at them, then turn what's left into the ingredients of a holy sandwich.</p>
-      <dl>
-        <dt>My role</dt><dd>Technical designer, gameplay programmer & co-producer</dd>
-        <dt>Team</dt><dd>Extreme Fire Hazard, published with U-tad</dd>
-        <dt>What I did</dt><dd>Programmed boss and enemy combat AI and designed the combat experience and progression. Co-designed the major mechanics, levels, puzzles and boss fights, and designed and implemented all the audio except the music. Before that, prototyped two 2.5D concepts (a sci-fi roguelike with procedural levels and a fantasy boss rush) until the team chose the boss rush.</dd>
-      </dl>
-      <p class="links"><a href="https://store.steampowered.com/app/4637130/Snackrifice/">Wishlist on Steam →</a></p>
+  <div class="wrap">
+    <p class="label mono">01 / Selected work</p>
+    <h2>Things I've built</h2>
+    <p class="intro">Every project shows what <b>I</b> did on it. My favourite space is where design meets code: combat, AI, core systems, and the tools that let a team iterate.</p>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" aria-pressed="true" data-filter="all">All</button>
+      <button type="button" aria-pressed="false" data-filter="team">Team games</button>
+      <button type="button" aria-pressed="false" data-filter="tech">Programming</button>
+      <button type="button" aria-pressed="false" data-filter="design">Design</button>
     </div>
-  </article>
 
-  <article class="project">
-    <div class="cover tile t-vlorp"><span>Vlorp<br>Liberation</span></div>
-    <div class="body">
-      <p class="tags"><span>Unity</span><span>Team of 5</span><span>Nov 2024 – Feb 2025</span></p>
-      <h3>Vlorp Liberation</h3>
-      <p>An alien-zoo game inspired by <i>Papers, Please</i>: inspect each creature's DNA and behaviour, spot the anomalies and decide who gets abducted. 15 levels, 10+ species, a home base with NPCs and ship upgrades.</p>
-      <dl>
-        <dt>My role</dt><dd>Main programmer, technical designer and producer</dd>
-        <dt>What I did</dt><dd>Programmed the alien AI so behaviour anomalies read clearly and fairly; designed the core loop and economy; wrote the GDD; built Unity editor tools so our level designers could author levels without code.</dd>
-      </dl>
-      <p class="links"><a href="https://extremefirehazard.itch.io/vlorp-liberation">Play on itch.io →</a></p>
+    <div class="grid">
+      <a class="card big reveal" href="projects/snackrifice.html" data-tags="team tech design">
+        <div class="thumb"><img src="media/snackrifice/shot-star.jpg" alt="Snackrifice gameplay: a boss fight" loading="lazy"><span class="badge">Steam · Dec 2026</span></div>
+        <div class="body">
+          <div class="meta"><span>Unity</span><span>Boss rush</span><span>Team</span></div>
+          <h3>Snackrifice</h3>
+          <p>A Titan Souls-inspired boss rush: parry the projectiles of nine corrupted gods back at them, then turn them into a holy sandwich.</p>
+          <p><b>My role:</b> technical designer, gameplay programmer and co-producer. Boss and enemy AI, combat design, all audio.</p>
+          <span class="more">Read the case study →</span>
+        </div>
+      </a>
+
+      <a class="card reveal" href="projects/vlorp-liberation.html" data-tags="team tech design">
+        <div class="thumb"><img src="media/vlorp/key-art.jpg" alt="Vlorp Liberation key art" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span>Unity</span><span>Team of 5</span><span>2024–25</span></div>
+          <h3>Vlorp Liberation</h3>
+          <p>A Papers, Please-inspired game about spotting anomalies in alien DNA and behaviour. <b>Main programmer, technical designer and producer.</b></p>
+          <span class="more">Read the case study →</span>
+        </div>
+      </a>
+
+      <a class="card reveal" href="projects/shadeshifter.html" data-tags="team tech">
+        <div class="thumb"><img src="media/shadeshifter/shot-a.jpg" alt="ShadeShifter: colour-shifting puzzle level" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span>Unity · C#</span><span>Team of 5</span><span>2024</span></div>
+          <h3>ShadeShifter</h3>
+          <p>A 3D puzzle game where changing the colour of your vision physically removes objects of that colour. <b>Wrote about 95% of the code.</b></p>
+          <span class="more">Read the case study →</span>
+        </div>
+      </a>
     </div>
-  </article>
 
-  <article class="project">
-    <div class="cover tile t-shade"><span>Shade<br>Shifter</span></div>
-    <div class="body">
-      <p class="tags"><span>Unity · C#</span><span>Team of 5</span><span>Feb – Jun 2024</span></p>
-      <h3>ShadeShifter</h3>
-      <p>A 3D puzzle game about a magician who changes the colour of his vision. Look at the world in red and every red object physically disappears. 8 levels with jump pads, moving platforms, mazes and up to three colours.</p>
-      <dl>
-        <dt>My role</dt><dd>Main programmer & technical designer</dd>
-        <dt>What I did</dt><dd>Wrote about 95% of the code: the colour-visibility system and a configurable launch pad (angle, force, drag) that draws its trajectory live with a LineRenderer. Designed the core loop and puzzles, and pitched the project.</dd>
-      </dl>
+    <div class="minis">
+      <article class="mini reveal" data-tags="team design">
+        <div class="meta"><span>Unity</span><span>2024</span></div>
+        <h4>ToyBox</h4>
+        <p>A tower-stacking game with wooden toys, with difficulty tuned to work for young children and still challenge adults.</p>
+      </article>
+      <article class="mini reveal" data-tags="tech">
+        <div class="meta"><span>Unreal · Blueprints</span><span>Solo</span></div>
+        <h4>Third-Person Framework</h4>
+        <p>A reusable character template: multiple weapons, strafe movement, animation and sound hooks, and ally and enemy AI.</p>
+      </article>
+      <article class="mini reveal" data-tags="design">
+        <div class="meta"><span>Twine · GDD</span><span>Narrative</span></div>
+        <h4>Aura &amp; Myst Remake</h4>
+        <p>A branching interactive story built in Twine, and a design document that breaks down Myst's core loop and redesigns it.</p>
+      </article>
     </div>
-  </article>
-
-  <article class="project">
-    <div class="cover tile t-toy"><span>ToyBox</span></div>
-    <div class="body">
-      <p class="tags"><span>Unity</span><span>Extreme Fire Hazard</span><span>Sept – Nov 2024</span></p>
-      <h3>ToyBox</h3>
-      <p>A tower-stacking game with wooden toys and blocks. The design challenge: make it playable for young children yet still tense for adults.</p>
-      <dl>
-        <dt>What I did</dt><dd>Game design focused on difficulty that scales across a large age gap.</dd>
-      </dl>
-    </div>
-  </article>
-
-  <h2 class="section sub">More projects</h2>
-  <div class="minis">
-    <article class="mini">
-      <p class="tags"><span>Unreal · Blueprints</span><span>Solo</span></p>
-      <h3>Third-Person Character Framework</h3>
-      <p>A reusable third-person template: multiple weapons, unarmed and strafe movement, animation and sound hooks, and basic ally and enemy AI.</p>
-    </article>
-    <article class="mini">
-      <p class="tags"><span>Twine</span><span>Team of 2</span></p>
-      <h3>Aura</h3>
-      <p>A branching interactive story about choices and a world that answers them. I designed the narrative structure, and wrote and scripted the acts.</p>
-    </article>
-    <article class="mini">
-      <p class="tags"><span>Design document</span><span>Solo</span></p>
-      <h3>Myst Remake GDD</h3>
-      <p>A breakdown of the original Myst's core loop and its weak points, with redesigned mechanics proposed for a modern remake.</p>
-    </article>
   </div>
 </section>
 
-<section id="about" class="about">
-  <h2 class="section">About</h2>
-  <div class="cols">
-    <div>
-      <p>I'm a technical game designer from Madrid. I graduated with honours in Interactive Product Design (Game Design) at U-tad in 2026. I love the space where design meets code: designing a mechanic, building it, and making the tools that let the rest of the team play with it.</p>
-      <p>Since June 2026 I've been a Technical Game Design Intern at Lingokids, taking educational games for kids from first design to release alongside sound, art, animation, QA and engineering, for IPs like The Mandalorian, Sonic, Frozen, Pocoyo and Blippi. Outside work I keep making games with my team, Extreme Fire Hazard. I grew up between Spanish and French, and I work in English as well.</p>
-      <p>Away from the screen: piano, calisthenics, swimming and a lot of board games.</p>
+<section id="experience" style="background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+  <div class="wrap">
+    <p class="label mono">02 / Experience</p>
+    <h2>Where I work</h2>
+    <div class="xp reveal">
+      <div class="when mono">Jun 2026 – Now</div>
+      <div>
+        <h3>Technical Game Design Intern</h3>
+        <p class="where mono">Lingokids · Madrid</p>
+        <ul>
+          <li>Take <b>educational games for kids</b> from first design to release: mechanics &amp; dynamics, managing other departments' assets, <b>co-developing code with engineering</b> and implementing in <b>Unity</b>.</li>
+          <li>Work every day with <b>sound, art, animation, QA and engineering</b> to ship games that are fun and teach something.</li>
+          <li>Keep teams in sync and documented with <b>Notion, Slack and GitHub</b>.</li>
+        </ul>
+        <div class="ips"><span>The Mandalorian</span><span>Sonic</span><span>Frozen</span><span>Pocoyo</span><span>Blippi</span></div>
+      </div>
     </div>
-    <ul class="skills">
-      <li><b>Design</b>Systems & mechanics, combat & AI, level design, economy, GDDs, prototyping</li>
-      <li><b>Tech</b>C#, Unity (2D/3D, editor tools), Unreal Blueprints, Python, Git/GitHub</li>
-      <li><b>Team tools</b>Notion, Jira, Slack, Claude, Cursor</li>
-      <li><b>Languages</b>Spanish & French (native), English</li>
+    <div class="xp reveal">
+      <div class="when mono">Feb 2024 – Now</div>
+      <div>
+        <h3>Technical Designer &amp; Gameplay Programmer</h3>
+        <p class="where mono">Extreme Fire Hazard · university indie team</p>
+        <ul>
+          <li>Co-producer of <b>Snackrifice</b> (Steam, December 2026): boss and enemy AI, combat experience and progression, and all the audio.</li>
+          <li>Main programmer and producer on <b>Vlorp Liberation</b>; built <b>Unity editor tools</b> so level designers could work without code.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="xp reveal">
+      <div class="when mono">2022 – 2026</div>
+      <div>
+        <h3>Interactive Product Design (Game Design)</h3>
+        <p class="where mono">U-tad · Madrid · Graduated with honours</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <p class="label mono">03 / About</p>
+      <h2>Design meets code</h2>
+      <p>I'm a technical game designer from Madrid. I love the moment a mechanic stops being an idea in a document and becomes something you can feel in your hands, and I like being the person who takes it there: designing it, building it, and making the tools so the rest of the team can play with it too.</p>
+      <p>I grew up between Spanish and French and work in English too. Away from the screen: piano, calisthenics, swimming and too many board games.</p>
+    </div>
+    <ul class="skills reveal">
+      <li><span class="mono">Design</span>Combat &amp; AI, systems &amp; mechanics, level design, economy, prototyping, GDDs</li>
+      <li><span class="mono">Tech</span>C#, Unity 2D/3D &amp; editor tools, Unreal Blueprints, Python</li>
+      <li><span class="mono">Team tools</span>Git/GitHub, Notion, Jira, Slack, Claude, Cursor</li>
+      <li><span class="mono">Languages</span>Spanish &amp; French (native), English (B2–C1)</li>
     </ul>
   </div>
 </section>
 
-<section id="contact" class="contact">
-  <h2 class="section">Contact</h2>
-  <p>Open to technical design and game design roles.</p>
-  <p class="contact-links">
-    <a href="mailto:marcosfernandezdepierola@gmail.com">marcosfernandezdepierola@gmail.com</a>
-    <a href="https://www.linkedin.com/in/marcos-fernandez-de-pierola-cuesta-6b16a72b9/">LinkedIn</a>
-    <a href="https://markusu-gamer.itch.io/">itch.io</a>
-    <a href="https://extremefirehazard.itch.io/">Extreme Fire Hazard</a>
-  </p>
+<section id="contact" style="border-top: 1px solid var(--line);">
+  <div class="wrap contact reveal">
+    <p class="label mono">04 / Contact</p>
+    <h2>Let's make something</h2>
+    <p class="intro">I'm open to technical design and game design roles. The fastest way to reach me is email.</p>
+    <div class="contact-links">
+      <a class="btn" href="mailto:marcosfernandezdepierola@gmail.com">Email me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/marcos-fernandez-de-pierola-cuesta-6b16a72b9/">LinkedIn</a>
+      <a class="btn ghost" href="https://extremefirehazard.itch.io/">itch.io</a>
+      <a class="btn ghost" href="cv/MarcosFernandez-CV-technical-designer.pdf">CV · Technical</a>
+      <a class="btn ghost" href="cv/MarcosFernandez-CV-game-designer.pdf">CV · Game design</a>
+    </div>
+  </div>
 </section>
 </main>
 
-<footer>© 2026 Marcos Fernández</footer>
+<footer><div class="wrap"><span class="mono">© 2026 Marcos Fernández</span><span class="mono">marcosfernandezdepierola@gmail.com</span></div></footer>
+
+<dialog id="recruiter" aria-labelledby="rec-title">
+  <div class="dlg-head mono"><span>Recruiter mode · 60 sec</span><button type="button" data-close>✕ Close</button></div>
+  <div class="dlg-body">
+    <h3 id="rec-title">Marcos Fernández</h3>
+    <dl>
+      <dt class="mono">Looking for</dt><dd>Technical game designer or game designer roles</dd>
+      <dt class="mono">Now</dt><dd>Technical Game Design Intern at Lingokids (since June 2026), shipping kids' games for IPs like Sonic, Frozen and The Mandalorian</dd>
+      <dt class="mono">Shipping</dt><dd>Snackrifice, a boss rush coming to Steam in December 2026: boss AI, combat design, co-producer</dd>
+      <dt class="mono">Strengths</dt><dd>Combat &amp; AI design, Unity/C#, tools for designers, working across departments</dd>
+      <dt class="mono">Education</dt><dd>Game Design degree, U-tad, graduated with honours (2026)</dd>
+      <dt class="mono">Languages</dt><dd>Spanish, French, English</dd>
+    </dl>
+    <div class="cta">
+      <a class="btn" href="cv/MarcosFernandez-CV-technical-designer.pdf">Download CV</a>
+      <a class="btn ghost" href="mailto:marcosfernandezdepierola@gmail.com">Email</a>
+      <a class="btn ghost" href="projects/snackrifice.html">Best project</a>
+    </div>
+  </div>
+</dialog>
+
+<script src="main.js"></script>
 </body>
 </html>

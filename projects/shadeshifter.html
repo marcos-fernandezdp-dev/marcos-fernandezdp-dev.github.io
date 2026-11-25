@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShadeShifter – Marcos Fernández</title>
+<meta name="description" content="ShadeShifter case study: a colour-shifting 3D puzzle game in Unity. Marcos Fernández – main programmer and technical designer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html"><i></i>Marcos Fernández</a>
+  <nav><a href="../index.html#work">Work</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a><a class="btn" href="../cv/MarcosFernandez-CV-technical-designer.pdf">CV</a></nav>
+</div></header>
+
+<main>
+<section class="cs-hero" style="padding:0">
+  <img src="../media/shadeshifter/shot-a.jpg" alt="">
+  <div class="wrap">
+    <a class="back mono" href="../index.html#work">← All work</a>
+    <p class="mono" style="color:#e3a487;margin:0 0 12px">Case study 03 · University project · 2024</p>
+    <h1>ShadeShifter</h1>
+    <p>A 3D puzzle game about a magician who can change the colour of his vision. Turn the world red, and every red object physically disappears.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="facts">
+    <div><span class="mono">My role</span><strong>Main programmer & technical designer</strong></div>
+    <div><span class="mono">Team</span><strong>5 university students</strong></div>
+    <div><span class="mono">Engine</span><strong>Unity · C#</strong></div>
+    <div><span class="mono">Scope</span><strong>8 levels · 3 colours</strong></div>
+    <div><span class="mono">Dates</span><strong>Feb – Jun 2024</strong></div>
+  </div>
+</div>
+
+<section class="cs">
+  <div class="wrap cs-cols">
+    <div>
+      <p class="label mono">Overview</p>
+      <h2>Colour as a physics switch</h2>
+      <p>ShadeShifter's one idea is that <b>what you see is what exists</b>. Switching your vision to a colour removes every object of that colour from the world, collisions included. Across 8 levels the player combines that with buttons, moving platforms, mazes, jump pads and movable objects, and by the end juggles three colours.</p>
+
+      <p class="label mono">What I did</p>
+      <ul class="did">
+        <li>Wrote <b>about 95% of the code</b>, including every mechanic.</li>
+        <li>Built the <b>colour-visibility system</b> that hides and disables objects by colour.</li>
+        <li>Designed the <b>core loop and mechanics</b>, wrote the GDD, and pitched and presented the project.</li>
+        <li>Also worked on levels, sound and UI/UX.</li>
+      </ul>
+
+      <p class="label mono" style="margin-top:40px">Design decisions</p>
+      <h2>How it works</h2>
+
+      <article class="decision">
+        <header><span class="mono">01</span><h3>If you can't see it, you can't touch it</h3></header>
+        <div class="pdo">
+          <div><span class="mono">Problem</span><p>A colour filter that only changes visuals is a gimmick. The mechanic had to change what the player can actually do.</p></div>
+          <div><span class="mono">Decision</span><p>Tie visibility to physics: objects of the active colour are hidden <b>and</b> lose their collisions, so colour becomes a way to open paths, drop objects or remove walls.</p></div>
+          <div><span class="mono">Outcome</span><p>Every puzzle is built on one rule players can reason about, and adding a second and third colour multiplies the possibilities.</p></div>
+        </div>
+      </article>
+
+      <article class="decision">
+        <header><span class="mono">02</span><h3>Jump pads you can read</h3></header>
+        <div class="pdo">
+          <div><span class="mono">Problem</span><p>Launch pads are hard to tune and hard for players to predict, especially combined with disappearing platforms.</p></div>
+          <div><span class="mono">Decision</span><p>Make the launch pad fully configurable (angle, force, drag) and draw its trajectory live with Unity's LineRenderer.</p></div>
+          <div><span class="mono">Outcome</span><p>Designers tune jumps directly in the editor, and players can see where a pad will send them before they commit.</p></div>
+        </div>
+      </article>
+
+      <div class="gallery">
+        <figure class="wide"><img src="../media/shadeshifter/shot-a.jpg" alt="Launch pad with its trajectory drawn in the level" loading="lazy"><figcaption>Launch pad trajectory, calculated and drawn in C# with a LineRenderer.</figcaption></figure>
+      </div>
+    </div>
+
+    <aside class="aside">
+      <h4 class="mono">Tools</h4>
+      <div class="meta"><span>Unity</span><span>C#</span><span>LineRenderer</span><span>Physics</span></div>
+    </aside>
+  </div>
+</section>
+
+<div class="wrap next">
+  <a class="mono" href="vlorp-liberation.html">← Vlorp Liberation</a>
+  <a class="mono" href="../index.html#work">All work →</a>
+</div>
+</main>
+<footer><div class="wrap"><span class="mono">© 2026 Marcos Fernández</span><a class="mono" href="mailto:marcosfernandezdepierola@gmail.com">marcosfernandezdepierola@gmail.com</a></div></footer>
+</body>
+</html>
