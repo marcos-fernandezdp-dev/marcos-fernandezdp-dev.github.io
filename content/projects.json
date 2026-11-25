@@ -1,14 +1,21 @@
 {
   "projects": [
     {
-      "slug": "snackrifice",
       "title": "Snackrifice",
+      "slug": "snackrifice",
       "card_size": "featured",
-      "filters": ["team", "tech", "design"],
+      "filters": [
+        "team",
+        "tech",
+        "design"
+      ],
       "badge": "Steam · Dec 2026",
-      "tags": ["Unity", "Boss rush", "Team"],
+      "tags": [
+        "Unity",
+        "Boss rush"
+      ],
       "summary": "A Titan Souls-inspired boss rush: parry the projectiles of nine corrupted gods back at them, then turn them into a holy sandwich.",
-      "role_line": "**My role:** technical designer, gameplay programmer and co-producer. Boss and enemy AI, combat design, all audio.",
+      "role_line": "**My role:** technical designer, gameplay programmer, co-producer and audio designer. Boss and enemy AI, combat design.",
       "cover": "/media/snackrifice/shot-star.jpg",
       "has_page": true,
       "page": {
@@ -16,28 +23,47 @@
         "hero_image": "/media/snackrifice/key-art.jpg",
         "intro": "A boss rush where every fight is also a puzzle. Parry the projectiles of nine corrupted gods back at them, then turn what's left into the ingredients of a holy sandwich.",
         "facts": [
-          { "label": "My role", "value": "Programmer / designer, co-producer" },
-          { "label": "Team", "value": "8 people · Extreme Fire Hazard" },
-          { "label": "Engine", "value": "Unity · C#" },
-          { "label": "Genre", "value": "Top-down 3D boss rush" },
-          { "label": "Dates", "value": "Feb 2025 – Dec 2026" }
+          {
+            "label": "My role",
+            "value": "Programmer / designer, co-producer, audio designer"
+          },
+          {
+            "label": "Team",
+            "value": "+8 people · Extreme Fire Hazard"
+          },
+          {
+            "label": "Engine",
+            "value": "Unity · C#"
+          },
+          {
+            "label": "Genre",
+            "value": "Top-down 3D boss rush"
+          },
+          {
+            "label": "Dates",
+            "value": "Feb 2025 – Dec 2026"
+          }
         ],
         "overview_title": "A fight and a puzzle at the same time",
         "overview": "Snackrifice started as a university project and is now our team's first commercial release, published with U-tad. It's a 3D boss rush with an orthographic top-down camera, inspired by the puzzle bosses of **Titan Souls** and the pure boss-rush structure of **Cuphead**. You can't simply hit a god: you have to read its attacks, parry them, and absorb or send back their power.",
-        "feature_media": { "image": "/media/snackrifice/shot-star.jpg", "video": "/media/snackrifice/clip-star-boss.mp4", "caption": "Star god arena: dodge the pattern, parry what you can." },
+        "feature_media": {
+          "image": "/media/snackrifice/shot-star.jpg",
+          "video": "/media/snackrifice/clip-star-boss.mp4",
+          "caption": "False moon arena: crack the shell open to reveal the god inside."
+        },
         "did": [
-          "Programmed the **boss and enemy combat AI**: attack patterns, phases and the projectiles the player parries back.",
+          "Programmed the **boss and enemy combat AI**: attack patterns, phases and the projectiles the player parries back. And all major systems of the game, from scene management to saving systems",
           "Designed the **combat experience and progression** across the bosses, and co-designed the major **mechanics, levels, puzzles and boss fights** with the team.",
           "**Co-produced** the game: planning, scope and keeping the team on track.",
           "Designed and implemented **all the audio** except the music.",
-          "Before Snackrifice existed, prototyped **two 2.5D concepts**: a sci-fi roguelike with procedural level generation, and a fantasy boss rush."
+          "Before Snackrifice existed, prototyped **two 2.5D concepts**: a sci-fi roguelike with procedural level generation, and a fantasy boss rush (this one)."
         ],
         "decisions": [
           {
-            "title": "Two prototypes, one game",
-            "problem": "We had two promising 2.5D directions, a sci-fi roguelike and a fantasy boss rush, and the time and team for only one.",
-            "decision": "Build both as playable prototypes, including procedural level generation for the roguelike, and choose with something in our hands rather than on paper.",
-            "outcome": "The boss rush won. A fixed set of handcrafted fights let a small team put its effort into polish instead of content volume."
+            "title": "Balancing a fight and a puzzle at the same time",
+            "problem": "The player attention is limited, you can't solve a complicated puzzle while trying to survive complete chaos",
+            "decision": "Make the world around the bosses teach the player, the mechanics, dynamics and expected outcomes of different interactions so when he has to confront the real thing, he's already prepared",
+            "outcome": "Each fight is unique and different, but players already have the tools to overcome the challenges before even having a glance a the boss, so they can focus on the new and interesting things and have a challenge without burning out."
           },
           {
             "title": "Parrying as the only way to deal damage",
@@ -46,46 +72,91 @@
             "outcome": "Every fight becomes \"read, survive, find the opening\", and each god is a different puzzle built on the same verb."
           },
           {
-            "title": "One world, many arenas",
-            "problem": "Nine bosses in a row can blur together.",
-            "decision": "Give each god its own biome and arena shape, from ice to swamp to desert to the stars, so the space itself changes how you move and parry.",
-            "outcome": "Each fight is recognisable at a glance and asks for different positioning."
+            "title": "Two prototypes, one game",
+            "problem": "We had two promising 2.5D directions, a sci-fi roguelike and a fantasy boss rush, and the time and team for only one.",
+            "decision": "Build both as playable prototypes, including procedural level generation for the roguelike, and choose with something in our hands rather than on paper.",
+            "outcome": "The boss rush won. A fixed set of handcrafted fights let a small team put its effort into polish instead of content volume."
           }
         ],
         "gallery": [
-          { "image": "/media/snackrifice/shot-ice.jpg", "video": "/media/snackrifice/clip-ice-arena.mp4", "caption": "Ice arena" },
-          { "image": "/media/snackrifice/shot-swamp.jpg", "video": "/media/snackrifice/clip-swamp-arena.mp4", "caption": "Swamp arena" },
-          { "image": "/media/snackrifice/shot-desert.jpg", "video": "/media/snackrifice/clip-desert-arena.mp4", "caption": "Desert arena" },
-          { "image": "/media/snackrifice/shot-ruins.jpg", "video": "", "caption": "Ruins arena" }
+          {
+            "image": "/media/snackrifice/shot-ice.jpg",
+            "video": "/media/snackrifice/clip-ice-arena.mp4",
+            "caption": "Kaldhjerte's arena"
+          },
+          {
+            "image": "/media/snackrifice/shot-swamp.jpg",
+            "video": "/media/snackrifice/clip-swamp-arena.mp4",
+            "caption": "The wastebringer's arena"
+          },
+          {
+            "image": "/media/snackrifice/shot-desert.jpg",
+            "video": "/media/snackrifice/clip-desert-arena.mp4",
+            "caption": "The Ouroborer's arena"
+          },
+          {
+            "image": "/media/snackrifice/shot-ruins.jpg",
+            "caption": "The Dead Lily's arena"
+          }
         ],
         "sections": [
           {
             "label": "Challenges",
             "title": "What was hard",
-            "text": "**Iteration.** Bosses, attacks and arenas went through many versions before they felt fair and readable, from concept art to 3D model to the final fight.\n\n**A changing team.** The team was restructured during development, so we had to redistribute roles and keep the project moving at the same time.",
+            "text": "**Iteration.** Bosses, attacks and arenas went through many versions before they felt fair and readable, from concept art to 3D model to the final fight we had to adapt and morph our design until we were left with a clear and fun experience",
             "media": [
-              { "image": "/media/snackrifice/concept-boss.jpg", "video": "", "caption": "Boss concept art" },
-              { "image": "/media/snackrifice/model-wip.jpg", "video": "", "caption": "The same boss, early in 3D" }
+              {
+                "image": "/media/602925065_17871013167476685_3807148027662024335_n.webp",
+                "caption": "Boss concept art"
+              },
+              {
+                "image": "/media/snackrifice/model-wip.jpg",
+                "caption": "The same boss, early in 3D"
+              },
+              {
+                "image": "/media/bandicam_2026-06-15_01-57-14-659.jpg",
+                "caption": "The same boss, final version"
+              }
             ]
           }
         ],
         "links": [
-          { "label": "Wishlist on Steam", "url": "https://store.steampowered.com/app/4637130/Snackrifice/" },
-          { "label": "Studio Instagram", "url": "https://www.instagram.com/extremefirehazardstudio/" },
-          { "label": "Extreme Fire Hazard on itch.io", "url": "https://extremefirehazard.itch.io/" }
+          {
+            "label": "Wishlist on Steam",
+            "url": "https://store.steampowered.com/app/4637130/Snackrifice/"
+          },
+          {
+            "label": "Studio Instagram",
+            "url": "https://www.instagram.com/extremefirehazardstudio/"
+          },
+          {
+            "label": "Extreme Fire Hazard on itch.io",
+            "url": "https://extremefirehazard.itch.io/"
+          }
         ],
-        "tools": ["Unity", "C#", "Git", "Notion"]
+        "tools": [
+          "Unity",
+          "C#",
+          "Git",
+          "Notion"
+        ]
       }
     },
     {
-      "slug": "vlorp-liberation",
       "title": "Vlorp Liberation",
+      "slug": "vlorp-liberation",
       "card_size": "normal",
-      "filters": ["team", "tech", "design"],
-      "badge": "",
-      "tags": ["Unity", "Team of 5", "2024–25"],
+      "filters": [
+        "team",
+        "tech",
+        "design"
+      ],
+      "tags": [
+        "Unity",
+        "Team of 5",
+        "2024–25"
+      ],
       "summary": "A Papers, Please-inspired game about spotting anomalies in alien DNA and behaviour. **Main programmer, technical designer and producer.**",
-      "role_line": "",
       "cover": "/media/vlorp/key-art.jpg",
       "has_page": true,
       "page": {
@@ -93,15 +164,34 @@
         "hero_image": "/media/vlorp/key-art.jpg",
         "intro": "A Papers, Please-inspired game about collecting endangered aliens for a zoo. Read their DNA, watch how they behave, and spot the anomalies before you abduct the wrong one.",
         "facts": [
-          { "label": "My role", "value": "Main programmer, technical designer, producer" },
-          { "label": "Team", "value": "5 university students" },
-          { "label": "Engine", "value": "Unity · C#" },
-          { "label": "Scope", "value": "15 levels · 10+ species" },
-          { "label": "Dates", "value": "Nov 2024 – Feb 2025" }
+          {
+            "label": "My role",
+            "value": "Main programmer, technical designer, producer"
+          },
+          {
+            "label": "Team",
+            "value": "5 university students"
+          },
+          {
+            "label": "Engine",
+            "value": "Unity · C#"
+          },
+          {
+            "label": "Scope",
+            "value": "15 levels · 10+ species"
+          },
+          {
+            "label": "Dates",
+            "value": "Nov 2024 – Feb 2025"
+          }
         ],
         "overview_title": "An inspection game with living subjects",
         "overview": "In _Papers, Please_ you check documents. In Vlorp Liberation you check **creatures**: each alien has DNA you can read and behaviour you can observe, and some of them are not what they seem. Between levels you return to your base, the zoo, to talk to NPCs and upgrade your ship with tools like a DNA reader and a weather changer.",
-        "feature_media": { "image": "/media/vlorp/shot-a.jpg", "video": "/media/vlorp/gif-b.mp4", "caption": "Observing aliens in the field." },
+        "feature_media": {
+          "image": "/media/vlorp/shot-a.jpg",
+          "video": "/media/vlorp/gif-b.mp4",
+          "caption": "Observing aliens in the field."
+        },
         "did": [
           "Main programmer: built the **dynamic alien AI** that drives behaviour and the anomalies the player has to detect.",
           "Designed the **core loop and economy**, including ship upgrades, and wrote the **GDD**.",
@@ -123,25 +213,43 @@
           }
         ],
         "gallery": [
-          { "image": "/media/vlorp/shot-b.jpg", "video": "", "caption": "Field level" },
-          { "image": "/media/vlorp/shot-c.jpg", "video": "", "caption": "Inspection" }
+          {
+            "image": "/media/vlorp/shot-b.jpg",
+            "caption": "Field level"
+          },
+          {
+            "image": "/media/vlorp/shot-c.jpg",
+            "caption": "Inspection"
+          }
         ],
-        "sections": [],
         "links": [
-          { "label": "Play on itch.io", "url": "https://extremefirehazard.itch.io/vlorp-liberation" }
+          {
+            "label": "Play on itch.io",
+            "url": "https://extremefirehazard.itch.io/vlorp-liberation"
+          }
         ],
-        "tools": ["Unity", "C#", "Editor tools", "GDD"]
+        "tools": [
+          "Unity",
+          "C#",
+          "Editor tools",
+          "GDD"
+        ]
       }
     },
     {
-      "slug": "shadeshifter",
       "title": "ShadeShifter",
+      "slug": "shadeshifter",
       "card_size": "normal",
-      "filters": ["team", "tech"],
-      "badge": "",
-      "tags": ["Unity · C#", "Team of 5", "2024"],
+      "filters": [
+        "team",
+        "tech"
+      ],
+      "tags": [
+        "Unity · C#",
+        "Team of 5",
+        "2024"
+      ],
       "summary": "A 3D puzzle game where changing the colour of your vision physically removes objects of that colour. **Wrote about 95% of the code.**",
-      "role_line": "",
       "cover": "/media/shadeshifter/shot-a.jpg",
       "has_page": true,
       "page": {
@@ -149,15 +257,29 @@
         "hero_image": "/media/shadeshifter/shot-a.jpg",
         "intro": "A 3D puzzle game about a magician who can change the colour of his vision. Turn the world red, and every red object physically disappears.",
         "facts": [
-          { "label": "My role", "value": "Main programmer & technical designer" },
-          { "label": "Team", "value": "5 university students" },
-          { "label": "Engine", "value": "Unity · C#" },
-          { "label": "Scope", "value": "8 levels · 3 colours" },
-          { "label": "Dates", "value": "Feb – Jun 2024" }
+          {
+            "label": "My role",
+            "value": "Main programmer & technical designer"
+          },
+          {
+            "label": "Team",
+            "value": "5 university students"
+          },
+          {
+            "label": "Engine",
+            "value": "Unity · C#"
+          },
+          {
+            "label": "Scope",
+            "value": "8 levels · 3 colours"
+          },
+          {
+            "label": "Dates",
+            "value": "Feb – Jun 2024"
+          }
         ],
         "overview_title": "Colour as a physics switch",
         "overview": "ShadeShifter's one idea is that **what you see is what exists**. Switching your vision to a colour removes every object of that colour from the world, collisions included. Across 8 levels the player combines that with buttons, moving platforms, mazes, jump pads and movable objects, and by the end juggles three colours.",
-        "feature_media": { "image": "", "video": "", "caption": "" },
         "did": [
           "Wrote **about 95% of the code**, including every mechanic.",
           "Built the **colour-visibility system** that hides and disables objects by colour.",
@@ -179,47 +301,60 @@
           }
         ],
         "gallery": [
-          { "image": "/media/shadeshifter/shot-a.jpg", "video": "", "caption": "Launch pad trajectory, calculated and drawn in C# with a LineRenderer." }
+          {
+            "image": "/media/shadeshifter/shot-a.jpg",
+            "caption": "Launch pad trajectory, calculated and drawn in C# with a LineRenderer."
+          }
         ],
-        "sections": [],
-        "links": [],
-        "tools": ["Unity", "C#", "LineRenderer", "Physics"]
+        "tools": [
+          "Unity",
+          "C#",
+          "LineRenderer",
+          "Physics"
+        ]
       }
     },
     {
-      "slug": "toybox",
       "title": "ToyBox",
+      "slug": "toybox",
       "card_size": "small",
-      "filters": ["team", "design"],
-      "badge": "",
-      "tags": ["Unity", "2024"],
+      "filters": [
+        "team",
+        "design"
+      ],
+      "tags": [
+        "Unity",
+        "2024"
+      ],
       "summary": "A tower-stacking game with wooden toys, with difficulty tuned to work for young children and still challenge adults.",
-      "role_line": "",
-      "cover": "",
       "has_page": false
     },
     {
-      "slug": "third-person-framework",
       "title": "Third-Person Framework",
+      "slug": "third-person-framework",
       "card_size": "small",
-      "filters": ["tech"],
-      "badge": "",
-      "tags": ["Unreal · Blueprints", "Solo"],
+      "filters": [
+        "tech"
+      ],
+      "tags": [
+        "Unreal · Blueprints",
+        "Solo"
+      ],
       "summary": "A reusable character template: multiple weapons, strafe movement, animation and sound hooks, and ally and enemy AI.",
-      "role_line": "",
-      "cover": "",
       "has_page": false
     },
     {
-      "slug": "aura-myst",
       "title": "Aura & Myst Remake",
+      "slug": "aura-myst",
       "card_size": "small",
-      "filters": ["design"],
-      "badge": "",
-      "tags": ["Twine · GDD", "Narrative"],
+      "filters": [
+        "design"
+      ],
+      "tags": [
+        "Twine · GDD",
+        "Narrative"
+      ],
       "summary": "A branching interactive story built in Twine, and a design document that breaks down Myst's core loop and redesigns it.",
-      "role_line": "",
-      "cover": "",
       "has_page": false
     }
   ]
