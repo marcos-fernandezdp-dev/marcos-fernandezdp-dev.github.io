@@ -49,7 +49,8 @@
         "feature_media": {
           "image": "/media/snackrifice/shot-star.jpg",
           "video": "/media/snackrifice/clip-star-boss.mp4",
-          "caption": "False moon arena: crack the shell open to reveal the god inside."
+          "caption": "False moon arena: crack the shell open to reveal the god inside.",
+          "wide": false
         },
         "did": [
           "Programmed the **boss and enemy combat AI**: attack patterns, phases and the projectiles the player parries back. And all major systems of the game, from scene management to saving systems",
@@ -82,21 +83,25 @@
           {
             "image": "/media/snackrifice/shot-ice.jpg",
             "video": "/media/snackrifice/clip-ice-arena.mp4",
-            "caption": "Kaldhjerte's arena"
+            "caption": "Kaldhjerte's arena",
+            "wide": false
           },
           {
             "image": "/media/snackrifice/shot-swamp.jpg",
             "video": "/media/snackrifice/clip-swamp-arena.mp4",
-            "caption": "The wastebringer's arena"
+            "caption": "The wastebringer's arena",
+            "wide": false
           },
           {
             "image": "/media/snackrifice/shot-desert.jpg",
             "video": "/media/snackrifice/clip-desert-arena.mp4",
-            "caption": "The Ouroborer's arena"
+            "caption": "The Ouroborer's arena",
+            "wide": false
           },
           {
             "image": "/media/snackrifice/shot-ruins.jpg",
-            "caption": "The Dead Lily's arena"
+            "caption": "The Dead Lily's arena",
+            "wide": false
           }
         ],
         "sections": [
@@ -107,15 +112,18 @@
             "media": [
               {
                 "image": "/media/602925065_17871013167476685_3807148027662024335_n.webp",
-                "caption": "Boss concept art"
+                "caption": "Boss concept art",
+                "wide": false
               },
               {
                 "image": "/media/snackrifice/model-wip.jpg",
-                "caption": "The same boss, early in 3D"
+                "caption": "The same boss, early in 3D",
+                "wide": false
               },
               {
                 "image": "/media/bandicam_2026-06-15_01-57-14-659.jpg",
-                "caption": "The same boss, final version"
+                "caption": "The same boss, final version",
+                "wide": false
               }
             ]
           }
@@ -190,7 +198,8 @@
         "feature_media": {
           "image": "/media/vlorp/shot-a.jpg",
           "video": "/media/vlorp/gif-b.mp4",
-          "caption": "Observing aliens in the field."
+          "caption": "Observing aliens in the field.",
+          "wide": false
         },
         "did": [
           "Main programmer: built the **dynamic alien AI** that drives behaviour and the anomalies the player has to detect.",
@@ -215,11 +224,13 @@
         "gallery": [
           {
             "image": "/media/vlorp/shot-b.jpg",
-            "caption": "Field level"
+            "caption": "Field level",
+            "wide": false
           },
           {
             "image": "/media/vlorp/shot-c.jpg",
-            "caption": "Inspection"
+            "caption": "Inspection",
+            "wide": false
           }
         ],
         "links": [
@@ -280,6 +291,9 @@
         ],
         "overview_title": "Colour as a physics switch",
         "overview": "ShadeShifter's one idea is that **what you see is what exists**. Switching your vision to a colour removes every object of that colour from the world, collisions included. Across 8 levels the player combines that with buttons, moving platforms, mazes, jump pads and movable objects, and by the end juggles three colours.",
+        "feature_media": {
+          "wide": false
+        },
         "did": [
           "Wrote **about 95% of the code**, including every mechanic.",
           "Built the **colour-visibility system** that hides and disables objects by colour.",
@@ -303,7 +317,8 @@
         "gallery": [
           {
             "image": "/media/shadeshifter/shot-a.jpg",
-            "caption": "Launch pad trajectory, calculated and drawn in C# with a LineRenderer."
+            "caption": "Launch pad trajectory, calculated and drawn in C# with a LineRenderer.",
+            "wide": false
           }
         ],
         "tools": [
@@ -327,7 +342,12 @@
         "2024"
       ],
       "summary": "A tower-stacking game with wooden toys, with difficulty tuned to work for young children and still challenge adults.",
-      "has_page": false
+      "has_page": false,
+      "page": {
+        "feature_media": {
+          "wide": false
+        }
+      }
     },
     {
       "title": "Third-Person Framework",
@@ -341,7 +361,12 @@
         "Solo"
       ],
       "summary": "A reusable character template: multiple weapons, strafe movement, animation and sound hooks, and ally and enemy AI.",
-      "has_page": false
+      "has_page": false,
+      "page": {
+        "feature_media": {
+          "wide": false
+        }
+      }
     },
     {
       "title": "Aura & Myst Remake",
@@ -355,33 +380,65 @@
         "Narrative"
       ],
       "summary": "A branching interactive story built in Twine, and a design document that breaks down Myst's core loop and redesigns it.",
-      "has_page": false
+      "has_page": false,
+      "page": {
+        "feature_media": {
+          "wide": false
+        }
+      }
     },
     {
       "title": "3D Pixel Art Template",
       "slug": "3d-pixel-art-template",
       "card_size": "featured",
-      "filters": ["tech"],
+      "filters": [
+        "tech"
+      ],
       "badge": "Unity 6 · URP",
-      "tags": ["Unity 6 · URP", "Shaders & render features", "Solo", "Tool"],
+      "tags": [
+        "Unity 6 · URP",
+        "Shaders & render features",
+        "Solo",
+        "Tool"
+      ],
       "summary": "A modular Unity 6 / URP toolkit that renders ordinary 3D scenes as crisp **orthographic pixel art**: pixelation, pixel outlines, toon light, palette quantization, cloud shadows and stepped god rays.",
       "role_line": "**Solo project:** architecture, render features, shaders, editor tools and documentation.",
-      "cover": "/media/3d-pixel-art/ruins-full-stack.png",
+      "cover": "/media/shot_2_on.png",
       "has_page": true,
       "page": {
         "eyebrow": "Case study 04 · Tools & tech art · 2026",
-        "hero_image": "/media/3d-pixel-art/ruins-full-stack.png",
+        "hero_image": "/media/shot_2_on-1.png",
         "intro": "A reusable Unity template that turns normal 3D meshes into crisp orthographic pixel art, built as a set of modules you can switch on and off one by one.",
         "facts": [
-          { "label": "My role", "value": "Solo developer" },
-          { "label": "Engine", "value": "Unity 6 · URP 17 · RenderGraph" },
-          { "label": "Type", "value": "Rendering toolkit / template" },
-          { "label": "Scope", "value": "9 modules · 80+ commits" },
-          { "label": "Dates", "value": "Oct 2026 – ongoing" }
+          {
+            "label": "My role",
+            "value": "Solo developer"
+          },
+          {
+            "label": "Engine",
+            "value": "Unity 6 · URP 17 · RenderGraph"
+          },
+          {
+            "label": "Type",
+            "value": "Rendering toolkit / template"
+          },
+          {
+            "label": "Scope",
+            "value": "9 modules · 80+ commits"
+          },
+          {
+            "label": "Dates",
+            "value": "Oct 2026 – ongoing"
+          }
         ],
         "overview_title": "3D scenes that read as pixel art",
         "overview": "The look of 3D pixel art, made popular by artists like t3ssel8r, is more than lowering the resolution. Pixels have to stay still while the camera moves, edges need hand-drawn-looking lines, and lighting has to come in hard steps instead of smooth gradients.\n\nThis template does that on top of **URP's RenderGraph**. Each effect is its own **Scriptable Renderer Feature** with its own settings asset, one-click setup menu and documentation, so a project can take only the pieces it needs.",
-        "feature_media": { "image": "/media/3d-pixel-art/ruins-full-stack.png", "video": "/media/3d-pixel-art/showcase-reel.mp4", "caption": "The four showcase scenes: ruins, lantern village, sunbeam grove and cloud highlands, plus Game Boy and PICO-8 palettes." },
+        "feature_media": {
+          "image": "/media/shot_2_on-2.png",
+          "video": "/media/3d-pixel-art/showcase-reel.mp4",
+          "caption": "The four showcase scenes: ruins, lantern village, sunbeam grove and cloud highlands, plus Game Boy and PICO-8 palettes.",
+          "wide": false
+        },
         "did": [
           "Built the **pixelation stack**: a low-resolution logical buffer, nearest-neighbour upscale, and **volume zones** that blend the pixel size as the camera enters an area.",
           "Wrote a **pixel camera snap** that locks the camera to the texel grid and passes the leftover sub-pixel offset to the upscale, so pixels never creep while motion stays smooth.",
@@ -410,10 +467,26 @@
           }
         ],
         "gallery": [
-          { "image": "/media/3d-pixel-art/village-lantern-bands.png", "video": "", "caption": "Lantern village at night: five lanterns and a spot light draw hard rings of light that stop at the walls." },
-          { "image": "/media/3d-pixel-art/grove-sunbeams.png", "video": "", "caption": "Sunbeam grove: god rays from canopy gaps, with trees casting dark streaks through the air." },
-          { "image": "/media/3d-pixel-art/highlands-cloud-shadows.png", "video": "", "caption": "Cloud highlands: shadows from clouds you never see. No cloud mesh, only a noise field." },
-          { "image": "/media/3d-pixel-art/gallery-pico8.png", "video": "", "caption": "Primitive gallery in the PICO-8 palette: the base stack on simple shapes." }
+          {
+            "image": "/media/3d-pixel-art/village-lantern-bands.png",
+            "caption": "Lantern village at night: five lanterns and a spot light draw hard rings of light that stop at the walls.",
+            "wide": false
+          },
+          {
+            "image": "/media/09_grove_god_ray_wipe.png",
+            "caption": "Sunbeam grove: god rays from canopy gaps, with trees casting dark streaks through the air.",
+            "wide": false
+          },
+          {
+            "image": "/media/3d-pixel-art/highlands-cloud-shadows.png",
+            "caption": "Cloud highlands: shadows from clouds you never see. No cloud mesh, only a noise field.",
+            "wide": false
+          },
+          {
+            "image": "/media/3d-pixel-art/gallery-pico8.png",
+            "caption": "Primitive gallery in the PICO-8 palette: the base stack on simple shapes.",
+            "wide": false
+          }
         ],
         "sections": [
           {
@@ -421,8 +494,16 @@
             "title": "How the look builds up",
             "text": "Each slice of this frame turns on one more module: smooth full-resolution lighting, then pixelation, then **toon steps with outlines and creases**, then **light bands**, then **god rays**. Every layer is separate and stacks on the one before.\n\nA single setting, the vertical pixel count, moves the whole look from chunky retro to fine detail, and the outlines stay exactly one logical pixel wide at every size.",
             "media": [
-              { "image": "/media/3d-pixel-art/ruins-feature-stack-wipe.png", "video": "", "wide": true, "caption": "Left to right: smooth lighting → pixelation → toon, outlines & creases → light bands → god rays." },
-              { "image": "/media/3d-pixel-art/ruins-resolution-ladder.png", "video": "", "wide": true, "caption": "90, 180 and 360 logical rows." }
+              {
+                "image": "/media/3d-pixel-art/ruins-feature-stack-wipe.png",
+                "caption": "Left to right: smooth lighting → pixelation → toon, outlines & creases → light bands → god rays.",
+                "wide": true
+              },
+              {
+                "image": "/media/3d-pixel-art/ruins-resolution-ladder.png",
+                "caption": "90, 180 and 360 logical rows.",
+                "wide": true
+              }
             ]
           },
           {
@@ -430,8 +511,16 @@
             "title": "One asset recolours everything",
             "text": "Palette quantization snaps the final image to a palette, with optional ordered dither between colours. Swapping one palette asset recolours the entire scene.",
             "media": [
-              { "image": "/media/3d-pixel-art/ruins-palette-grid.png", "video": "", "wide": true, "caption": "PICO-8, Sweetie 16, Commodore 64 and DawnBringer 16." },
-              { "image": "/media/3d-pixel-art/ruins-gameboy-dither.png", "video": "", "caption": "Game Boy DMG: 4 greens with ordered dither at 144 rows." }
+              {
+                "image": "/media/3d-pixel-art/ruins-palette-grid.png",
+                "caption": "PICO-8, Sweetie 16, Commodore 64 and DawnBringer 16.",
+                "wide": true
+              },
+              {
+                "image": "/media/3d-pixel-art/ruins-gameboy-dither.png",
+                "caption": "Game Boy DMG: 4 greens with ordered dither at 144 rows.",
+                "wide": false
+              }
             ]
           },
           {
@@ -439,16 +528,43 @@
             "title": "Every gradient becomes steps",
             "text": "Lights, shadows, clouds and outlines all follow the same rule: **hard steps on the pixel grid, never a smooth gradient**. Each wipe shows one setting changing from left to right.",
             "media": [
-              { "image": "/media/3d-pixel-art/grove-god-ray-wipe.png", "video": "", "wide": true, "caption": "God rays off, on, and the debug view used to tune them (red: shadow map, green: clouds, blue: canopy)." },
-              { "image": "/media/3d-pixel-art/village-light-steps-wipe.png", "video": "", "wide": true, "caption": "Light bands at 1, 2, 4 and 8 steps." },
-              { "image": "/media/3d-pixel-art/gallery-toon-steps-wipe.png", "video": "", "wide": true, "caption": "Toon light off, then 1, 3 and 8 shadow steps." },
-              { "image": "/media/3d-pixel-art/gallery-outline-wipe.png", "video": "", "wide": true, "caption": "No lines, silhouette only, highlights and creases, then width-2 lines." },
-              { "image": "/media/3d-pixel-art/highlands-clouds-wipe.png", "video": "", "wide": true, "caption": "Cloud strength 0, 0.35 and 0.75, with banded shadow edges." }
+              {
+                "image": "/media/3d-pixel-art/grove-god-ray-wipe.png",
+                "caption": "God rays off, on, and the debug view used to tune them (red: shadow map, green: clouds, blue: canopy).",
+                "wide": true
+              },
+              {
+                "image": "/media/3d-pixel-art/village-light-steps-wipe.png",
+                "caption": "Light bands at 1, 2, 4 and 8 steps.",
+                "wide": true
+              },
+              {
+                "image": "/media/3d-pixel-art/gallery-toon-steps-wipe.png",
+                "caption": "Toon light off, then 1, 3 and 8 shadow steps.",
+                "wide": true
+              },
+              {
+                "image": "/media/3d-pixel-art/gallery-outline-wipe.png",
+                "caption": "No lines, silhouette only, highlights and creases, then width-2 lines.",
+                "wide": true
+              },
+              {
+                "image": "/media/3d-pixel-art/highlands-clouds-wipe.png",
+                "caption": "Cloud strength 0, 0.35 and 0.75, with banded shadow edges.",
+                "wide": true
+              }
             ]
           }
         ],
-        "links": [],
-        "tools": ["Unity 6", "URP", "RenderGraph", "HLSL", "Shader Graph", "C#", "Editor tools"]
+        "tools": [
+          "Unity 6",
+          "URP",
+          "RenderGraph",
+          "HLSL",
+          "Shader Graph",
+          "C#",
+          "Editor tools"
+        ]
       }
     }
   ]
