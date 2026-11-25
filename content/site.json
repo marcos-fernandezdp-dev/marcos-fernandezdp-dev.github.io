@@ -23,7 +23,7 @@
       },
       {
         "label": "Now",
-        "value": "Intern at Lingokids"
+        "value": "Intern at Lingokids / Indie-Dev at Extreme Fire Hazard"
       },
       {
         "label": "Shipping",
@@ -41,7 +41,7 @@
       "label": "Game coming to Steam in December 2026"
     },
     {
-      "value": "05+",
+      "value": "02",
       "label": "Big IPs shipped at Lingokids, from Sonic to The Mandalorian"
     },
     {
@@ -84,7 +84,7 @@
         "title": "Technical Designer & Gameplay Programmer",
         "where": "Extreme Fire Hazard · university indie team",
         "bullets": [
-          "Co-producer of **Snackrifice** (Steam, December 2026): boss and enemy AI, combat experience and progression, and all the audio.",
+          "Co-producer, Main Systems designer, Combat/Gameplay designer, Audio designer of **Snackrifice** (Steam, December 2026): boss and enemy AI, combat experience and progression.",
           "Main programmer and producer on **Vlorp Liberation**; built **Unity editor tools** so level designers could work without code."
         ]
       },
@@ -120,7 +120,7 @@
   },
   "contact": {
     "label": "04 / Contact",
-    "title": "Let's make something",
+    "title": "Let's make something together",
     "intro": "I'm open to technical design and game design roles. The fastest way to reach me is email.",
     "email": "marcosfernandezdepierola@gmail.com",
     "links": [
@@ -135,8 +135,7 @@
     ]
   },
   "cv": {
-    "technical": "/cv/MarcosFernandez-CV-technical-designer.pdf",
-    "game_design": "/cv/MarcosFernandez-CV-game-designer.pdf"
+    "technical": "/cv/MarcosFernandez-CV-technical-designer.pdf"
   },
   "recruiter": {
     "button": "Recruiter · 60 sec",
