@@ -1,0 +1,284 @@
+# Pages CMS configuration: defines the editing forms at https://app.pagescms.org
+# Text fields accept **bold**, _italic_ and [links](https://example.com).
+
+media:
+  - name: media
+    label: Images & videos
+    input: media
+    output: /media
+    extensions: [jpg, jpeg, png, webp, gif, mp4, webm]
+  - name: cv
+    label: CV PDFs
+    input: cv
+    output: /cv
+    extensions: [pdf]
+
+content:
+  # ------------------------------------------------------------------ HOMEPAGE
+  - name: site
+    label: Homepage & profile
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: meta
+        label: Search & sharing
+        type: object
+        fields:
+          - { name: title, label: Browser tab title, type: string }
+          - { name: description, label: Description for Google / link previews, type: text }
+
+      - name: hero
+        label: Top of the page (hero)
+        type: object
+        fields:
+          - { name: eyebrow, label: Small line above your name, type: string }
+          - { name: name_line_1, label: Name – first line, type: string }
+          - { name: name_line_2, label: Name – second line, type: string }
+          - name: role_words
+            label: Role words that type themselves
+            description: Shown one after another before the role suffix, e.g. Technical, Combat, Systems.
+            type: string
+            list: true
+          - { name: role_suffix, label: Role suffix, type: string, description: "Shown after the typed word, e.g. Game Designer" }
+          - name: background_video
+            label: Background video (MP4)
+            type: file
+            options: { media: media, extensions: [mp4, webm] }
+          - name: background_poster
+            label: Background image (shown while the video loads)
+            type: image
+            options: { media: media }
+          - name: status
+            label: Status panel
+            type: object
+            list: true
+            fields:
+              - { name: label, type: string }
+              - { name: value, type: string }
+
+      - name: stats
+        label: Stats row
+        type: object
+        list: true
+        fields:
+          - { name: value, label: Big number, type: string }
+          - { name: label, label: Text under it, type: text }
+
+      - name: work
+        label: Work section heading
+        type: object
+        fields:
+          - { name: label, label: Small label, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: intro, label: Intro text, type: text }
+
+      - name: experience
+        label: Experience
+        type: object
+        fields:
+          - { name: label, label: Small label, type: string }
+          - { name: title, label: Title, type: string }
+          - name: items
+            label: Jobs & education
+            type: object
+            list: true
+            fields:
+              - { name: when, label: Dates, type: string }
+              - { name: title, label: Job title, type: string }
+              - { name: where, label: Company · place, type: string }
+              - { name: bullets, label: Bullet points, type: text, list: true }
+              - { name: tags, label: Tags (e.g. IPs you worked on), type: string, list: true }
+
+      - name: about
+        label: About
+        type: object
+        fields:
+          - { name: label, label: Small label, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text, description: Leave an empty line between paragraphs. }
+          - name: skills
+            label: Skills list
+            type: object
+            list: true
+            fields:
+              - { name: label, type: string }
+              - { name: text, type: text }
+
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - { name: label, label: Small label, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: intro, label: Intro text, type: text }
+          - { name: email, label: Email, type: string }
+          - name: links
+            label: Other links (LinkedIn, itch.io…)
+            type: object
+            list: true
+            fields:
+              - { name: label, type: string }
+              - { name: url, label: URL, type: string }
+
+      - name: cv
+        label: CV downloads
+        type: object
+        fields:
+          - name: technical
+            label: Technical designer CV (main)
+            type: file
+            options: { media: cv, extensions: [pdf] }
+          - name: game_design
+            label: Game designer CV
+            type: file
+            options: { media: cv, extensions: [pdf] }
+
+      - name: recruiter
+        label: Recruiter 60-second summary
+        type: object
+        fields:
+          - { name: button, label: Button text, type: string }
+          - name: rows
+            label: Summary rows
+            type: object
+            list: true
+            fields:
+              - { name: label, type: string }
+              - { name: text, type: text }
+          - { name: best_project, label: Best project (its slug), type: string, description: "e.g. snackrifice" }
+
+  # ------------------------------------------------------------------ PROJECTS
+  - name: projects
+    label: Projects
+    type: file
+    path: content/projects.json
+    format: json
+    fields:
+      - name: projects
+        label: Projects (top to bottom = order on the site)
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: slug
+            label: Slug (used in the page address)
+            description: Lowercase letters, numbers and dashes, e.g. snackrifice
+            type: string
+            required: true
+            pattern: "^[a-z0-9-]+$"
+          - name: card_size
+            label: Card size on the homepage
+            type: select
+            options:
+              values:
+                - { name: featured, label: Featured (full width) }
+                - { name: normal, label: Normal card }
+                - { name: small, label: Small text card }
+          - name: filters
+            label: Filters it appears under
+            type: select
+            options:
+              multiple: true
+              values:
+                - { name: team, label: Team games }
+                - { name: tech, label: Programming }
+                - { name: design, label: Design }
+          - { name: badge, label: Badge on the image (optional), type: string }
+          - { name: tags, label: Tags, type: string, list: true }
+          - { name: summary, label: Card summary, type: text }
+          - { name: role_line, label: Extra card line (optional), type: text }
+          - name: cover
+            label: Card image
+            type: image
+            options: { media: media }
+          - name: has_page
+            label: Has its own case-study page
+            type: boolean
+          - name: page
+            label: Case-study page (only used if the box above is ticked)
+            type: object
+            fields:
+              - { name: eyebrow, label: Small line above the title, type: string }
+              - name: hero_image
+                label: Big header image
+                type: image
+                options: { media: media }
+              - { name: intro, label: Intro under the title, type: text }
+              - name: facts
+                label: Summary block (role, team, engine, dates…)
+                type: object
+                list: true
+                fields:
+                  - { name: label, type: string }
+                  - { name: value, type: string }
+              - { name: overview_title, label: Overview title, type: string }
+              - { name: overview, label: Overview text, type: text, description: Leave an empty line between paragraphs. }
+              - name: feature_media
+                label: Main clip or image
+                type: object
+                fields:
+                  - name: image
+                    label: Image (also the video's preview frame)
+                    type: image
+                    options: { media: media }
+                  - name: video
+                    label: Video (MP4, optional)
+                    type: file
+                    options: { media: media, extensions: [mp4, webm] }
+                  - { name: caption, type: string }
+              - { name: did, label: What I did (one bullet each), type: text, list: true }
+              - name: decisions
+                label: Design decisions
+                type: object
+                list: true
+                fields:
+                  - { name: title, type: string }
+                  - { name: problem, type: text }
+                  - { name: decision, type: text }
+                  - { name: outcome, type: text }
+              - name: gallery
+                label: Gallery
+                type: object
+                list: true
+                fields:
+                  - name: image
+                    label: Image (also the video's preview frame)
+                    type: image
+                    options: { media: media }
+                  - name: video
+                    label: Video (MP4, optional)
+                    type: file
+                    options: { media: media, extensions: [mp4, webm] }
+                  - { name: caption, type: string }
+              - name: sections
+                label: Extra sections (e.g. Challenges)
+                type: object
+                list: true
+                fields:
+                  - { name: label, label: Small label, type: string }
+                  - { name: title, type: string }
+                  - { name: text, type: text, description: Leave an empty line between paragraphs. }
+                  - name: media
+                    label: Images / clips
+                    type: object
+                    list: true
+                    fields:
+                      - name: image
+                        type: image
+                        options: { media: media }
+                      - name: video
+                        type: file
+                        options: { media: media, extensions: [mp4, webm] }
+                      - { name: caption, type: string }
+              - name: links
+                label: Links (sidebar)
+                type: object
+                list: true
+                fields:
+                  - { name: label, type: string }
+                  - { name: url, label: URL, type: string }
+              - { name: tools, label: Tools (sidebar tags), type: string, list: true }

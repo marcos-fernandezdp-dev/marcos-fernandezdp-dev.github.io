@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "title": "Marcos Fernández – Technical Game Designer",
+    "description": "Portfolio of Marcos Fernández, technical game designer from Madrid: combat, AI and systems design in Unity/C#. Snackrifice (Steam, Dec 2026), Lingokids."
+  },
+  "hero": {
+    "eyebrow": "Player 01 · Madrid, Spain",
+    "name_line_1": "Marcos",
+    "name_line_2": "Fernández",
+    "role_words": ["Technical", "Combat", "Systems", "Gameplay"],
+    "role_suffix": "Game Designer",
+    "background_video": "/media/snackrifice/hero-loop.mp4",
+    "background_poster": "/media/snackrifice/hero-poster.jpg",
+    "status": [
+      { "label": "Role", "value": "Technical game design" },
+      { "label": "Now", "value": "Intern at Lingokids" },
+      { "label": "Shipping", "value": "Snackrifice · Steam, Dec 2026" },
+      { "label": "Build", "value": "Unity · C#" }
+    ]
+  },
+  "stats": [
+    { "value": "01", "label": "Game coming to Steam in December 2026" },
+    { "value": "05+", "label": "Big IPs shipped at Lingokids, from Sonic to The Mandalorian" },
+    { "value": "04", "label": "Years designing and programming games" },
+    { "value": "03", "label": "Languages: Spanish, French and English" }
+  ],
+  "work": {
+    "label": "01 / Selected work",
+    "title": "Things I've built",
+    "intro": "Every project shows what **I** did on it. My favourite space is where design meets code: combat, AI, core systems, and the tools that let a team iterate."
+  },
+  "experience": {
+    "label": "02 / Experience",
+    "title": "Where I work",
+    "items": [
+      {
+        "when": "Jun 2026 – Now",
+        "title": "Technical Game Design Intern",
+        "where": "Lingokids · Madrid",
+        "bullets": [
+          "Take **educational games for kids** from first design to release: mechanics & dynamics, managing other departments' assets, **co-developing code with engineering** and implementing in **Unity**.",
+          "Work every day with **sound, art, animation, QA and engineering** to ship games that are fun and teach something.",
+          "Keep teams in sync and documented with **Notion, Slack and GitHub**."
+        ],
+        "tags": ["The Mandalorian", "Sonic", "Frozen", "Pocoyo", "Blippi"]
+      },
+      {
+        "when": "Feb 2024 – Now",
+        "title": "Technical Designer & Gameplay Programmer",
+        "where": "Extreme Fire Hazard · university indie team",
+        "bullets": [
+          "Co-producer of **Snackrifice** (Steam, December 2026): boss and enemy AI, combat experience and progression, and all the audio.",
+          "Main programmer and producer on **Vlorp Liberation**; built **Unity editor tools** so level designers could work without code."
+        ],
+        "tags": []
+      },
+      {
+        "when": "2022 – 2026",
+        "title": "Interactive Product Design (Game Design)",
+        "where": "U-tad · Madrid · Graduated with honours",
+        "bullets": [],
+        "tags": []
+      }
+    ]
+  },
+  "about": {
+    "label": "03 / About",
+    "title": "Design meets code",
+    "text": "I'm a technical game designer from Madrid. I love the moment a mechanic stops being an idea in a document and becomes something you can feel in your hands, and I like being the person who takes it there: designing it, building it, and making the tools so the rest of the team can play with it too.\n\nI grew up between Spanish and French and work in English too. Away from the screen: piano, calisthenics, swimming and too many board games.",
+    "skills": [
+      { "label": "Design", "text": "Combat & AI, systems & mechanics, level design, economy, prototyping, GDDs" },
+      { "label": "Tech", "text": "C#, Unity 2D/3D & editor tools, Unreal Blueprints, Python" },
+      { "label": "Team tools", "text": "Git/GitHub, Notion, Jira, Slack, Claude, Cursor" },
+      { "label": "Languages", "text": "Spanish & French (native), English (B2–C1)" }
+    ]
+  },
+  "contact": {
+    "label": "04 / Contact",
+    "title": "Let's make something",
+    "intro": "I'm open to technical design and game design roles. The fastest way to reach me is email.",
+    "email": "marcosfernandezdepierola@gmail.com",
+    "links": [
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/marcos-fernandez-de-pierola-cuesta-6b16a72b9/" },
+      { "label": "itch.io", "url": "https://extremefirehazard.itch.io/" }
+    ]
+  },
+  "cv": {
+    "technical": "/cv/MarcosFernandez-CV-technical-designer.pdf",
+    "game_design": "/cv/MarcosFernandez-CV-game-designer.pdf"
+  },
+  "recruiter": {
+    "button": "Recruiter · 60 sec",
+    "rows": [
+      { "label": "Looking for", "text": "Technical game designer or game designer roles" },
+      { "label": "Now", "text": "Technical Game Design Intern at Lingokids (since June 2026), shipping kids' games for IPs like Sonic, Frozen and The Mandalorian" },
+      { "label": "Shipping", "text": "Snackrifice, a boss rush coming to Steam in December 2026: boss AI, combat design, co-producer" },
+      { "label": "Strengths", "text": "Combat & AI design, Unity/C#, tools for designers, working across departments" },
+      { "label": "Education", "text": "Game Design degree, U-tad, graduated with honours (2026)" },
+      { "label": "Languages", "text": "Spanish, French, English" }
+    ],
+    "best_project": "snackrifice"
+  }
+}
