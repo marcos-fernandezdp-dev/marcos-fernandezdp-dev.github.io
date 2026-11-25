@@ -24,7 +24,14 @@
   const gallery = items => {
     const xs = list(items).filter(m => m.image || m.video);
     if (!xs.length) return '';
-    return `<div class="gallery">${xs.map((m, i) => media(m, xs.length % 2 && i === 0 ? 'wide' : '')).join('')}</div>`;
+    // Full-width items take a whole row; an odd one out among half-width items is widened too.
+    const halves = xs.filter(m => !m.wide).length;
+    let seen = 0;
+    return `<div class="gallery">${xs.map(m => {
+      if (m.wide) return media(m, 'wide');
+      seen++;
+      return media(m, halves % 2 && seen === 1 ? 'wide' : '');
+    }).join('')}</div>`;
   };
   const load = async p => { const r = await fetch(p, { cache: 'no-cache' }); if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); };
 

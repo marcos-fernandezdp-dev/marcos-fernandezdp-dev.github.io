@@ -230,6 +230,7 @@ content:
                     type: file
                     options: { media: media, extensions: [mp4, webm] }
                   - { name: caption, type: string }
+                  - { name: wide, label: Full width, type: boolean, description: "Use for wide comparison shots" }
               - { name: did, label: What I did (one bullet each), type: text, list: true }
               - name: decisions
                 label: Design decisions
@@ -254,6 +255,7 @@ content:
                     type: file
                     options: { media: media, extensions: [mp4, webm] }
                   - { name: caption, type: string }
+                  - { name: wide, label: Full width, type: boolean, description: "Use for wide comparison shots" }
               - name: sections
                 label: Extra sections (e.g. Challenges)
                 type: object
@@ -274,6 +276,7 @@ content:
                         type: file
                         options: { media: media, extensions: [mp4, webm] }
                       - { name: caption, type: string }
+                      - { name: wide, label: Full width, type: boolean, description: "Use for wide comparison shots" }
               - name: links
                 label: Links (sidebar)
                 type: object

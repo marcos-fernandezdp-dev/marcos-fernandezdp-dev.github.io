@@ -366,11 +366,11 @@
       "tags": ["Unity 6 · URP", "Shaders & render features", "Solo", "Tool"],
       "summary": "A modular Unity 6 / URP toolkit that renders ordinary 3D scenes as crisp **orthographic pixel art**: pixelation, pixel outlines, toon light, palette quantization, cloud shadows and stepped god rays.",
       "role_line": "**Solo project:** architecture, render features, shaders, editor tools and documentation.",
-      "cover": "/media/3d-pixel-art/god-rays-on.png",
+      "cover": "/media/3d-pixel-art/ruins-full-stack.png",
       "has_page": true,
       "page": {
         "eyebrow": "Case study 04 · Tools & tech art · 2026",
-        "hero_image": "/media/3d-pixel-art/god-rays-haze.png",
+        "hero_image": "/media/3d-pixel-art/ruins-full-stack.png",
         "intro": "A reusable Unity template that turns normal 3D meshes into crisp orthographic pixel art, built as a set of modules you can switch on and off one by one.",
         "facts": [
           { "label": "My role", "value": "Solo developer" },
@@ -381,13 +381,13 @@
         ],
         "overview_title": "3D scenes that read as pixel art",
         "overview": "The look of 3D pixel art, made popular by artists like t3ssel8r, is more than lowering the resolution. Pixels have to stay still while the camera moves, edges need hand-drawn-looking lines, and lighting has to come in hard steps instead of smooth gradients.\n\nThis template does that on top of **URP's RenderGraph**. Each effect is its own **Scriptable Renderer Feature** with its own settings asset, one-click setup menu and documentation, so a project can take only the pieces it needs.",
-        "feature_media": { "image": "/media/3d-pixel-art/god-rays-off.png", "video": "/media/3d-pixel-art/god-rays-toggle.mp4", "caption": "God rays off, on, then with full volumetric haze." },
+        "feature_media": { "image": "/media/3d-pixel-art/ruins-full-stack.png", "video": "/media/3d-pixel-art/showcase-reel.mp4", "caption": "The four showcase scenes: ruins, lantern village, sunbeam grove and cloud highlands, plus Game Boy and PICO-8 palettes." },
         "did": [
           "Built the **pixelation stack**: a low-resolution logical buffer, nearest-neighbour upscale, and **volume zones** that blend the pixel size as the camera enters an area.",
           "Wrote a **pixel camera snap** that locks the camera to the texel grid and passes the leftover sub-pixel offset to the upscale, so pixels never creep while motion stays smooth.",
           "Added separate, toggleable modules: **pixel outlines, crease shadows, palette quantization with Bayer dither, toon light, light bands for up to 8 lights, cloud shadows and god rays**.",
           "Made **editor tooling** so other people can use it: one-click setup and repair menus for every module, and an **in-editor wiki** built from the docs.",
-          "Built a ruin-diorama **demo scene** with a WASD/orbit camera to test every feature."
+          "Built **four showcase scenes** (ruins, a lantern-lit village, a sunbeam grove and cloud highlands) and a one-click tool that captures every showcase shot at 1920×1080."
         ],
         "decisions": [
           {
@@ -410,12 +410,43 @@
           }
         ],
         "gallery": [
-          { "image": "/media/3d-pixel-art/god-rays-off.png", "video": "", "caption": "God rays off: toon light, outlines, light bands and cloud shadows." },
-          { "image": "/media/3d-pixel-art/god-rays-on.png", "video": "", "caption": "God rays on: stepped shafts through the gaps above the frame." },
-          { "image": "/media/3d-pixel-art/god-rays-haze.png", "video": "", "caption": "Full volumetric haze with the beams on top." },
-          { "image": "/media/3d-pixel-art/god-rays-debug.png", "video": "", "caption": "Debug view showing what each light source contributes." }
+          { "image": "/media/3d-pixel-art/village-lantern-bands.png", "video": "", "caption": "Lantern village at night: five lanterns and a spot light draw hard rings of light that stop at the walls." },
+          { "image": "/media/3d-pixel-art/grove-sunbeams.png", "video": "", "caption": "Sunbeam grove: god rays from canopy gaps, with trees casting dark streaks through the air." },
+          { "image": "/media/3d-pixel-art/highlands-cloud-shadows.png", "video": "", "caption": "Cloud highlands: shadows from clouds you never see. No cloud mesh, only a noise field." },
+          { "image": "/media/3d-pixel-art/gallery-pico8.png", "video": "", "caption": "Primitive gallery in the PICO-8 palette: the base stack on simple shapes." }
         ],
-        "sections": [],
+        "sections": [
+          {
+            "label": "Breakdown",
+            "title": "How the look builds up",
+            "text": "Each slice of this frame turns on one more module: smooth full-resolution lighting, then pixelation, then **toon steps with outlines and creases**, then **light bands**, then **god rays**. Every layer is separate and stacks on the one before.\n\nA single setting, the vertical pixel count, moves the whole look from chunky retro to fine detail, and the outlines stay exactly one logical pixel wide at every size.",
+            "media": [
+              { "image": "/media/3d-pixel-art/ruins-feature-stack-wipe.png", "video": "", "wide": true, "caption": "Left to right: smooth lighting → pixelation → toon, outlines & creases → light bands → god rays." },
+              { "image": "/media/3d-pixel-art/ruins-resolution-ladder.png", "video": "", "wide": true, "caption": "90, 180 and 360 logical rows." }
+            ]
+          },
+          {
+            "label": "Palettes",
+            "title": "One asset recolours everything",
+            "text": "Palette quantization snaps the final image to a palette, with optional ordered dither between colours. Swapping one palette asset recolours the entire scene.",
+            "media": [
+              { "image": "/media/3d-pixel-art/ruins-palette-grid.png", "video": "", "wide": true, "caption": "PICO-8, Sweetie 16, Commodore 64 and DawnBringer 16." },
+              { "image": "/media/3d-pixel-art/ruins-gameboy-dither.png", "video": "", "caption": "Game Boy DMG: 4 greens with ordered dither at 144 rows." }
+            ]
+          },
+          {
+            "label": "Light & shadow",
+            "title": "Every gradient becomes steps",
+            "text": "Lights, shadows, clouds and outlines all follow the same rule: **hard steps on the pixel grid, never a smooth gradient**. Each wipe shows one setting changing from left to right.",
+            "media": [
+              { "image": "/media/3d-pixel-art/grove-god-ray-wipe.png", "video": "", "wide": true, "caption": "God rays off, on, and the debug view used to tune them (red: shadow map, green: clouds, blue: canopy)." },
+              { "image": "/media/3d-pixel-art/village-light-steps-wipe.png", "video": "", "wide": true, "caption": "Light bands at 1, 2, 4 and 8 steps." },
+              { "image": "/media/3d-pixel-art/gallery-toon-steps-wipe.png", "video": "", "wide": true, "caption": "Toon light off, then 1, 3 and 8 shadow steps." },
+              { "image": "/media/3d-pixel-art/gallery-outline-wipe.png", "video": "", "wide": true, "caption": "No lines, silhouette only, highlights and creases, then width-2 lines." },
+              { "image": "/media/3d-pixel-art/highlands-clouds-wipe.png", "video": "", "wide": true, "caption": "Cloud strength 0, 0.35 and 0.75, with banded shadow edges." }
+            ]
+          }
+        ],
         "links": [],
         "tools": ["Unity 6", "URP", "RenderGraph", "HLSL", "Shader Graph", "C#", "Editor tools"]
       }
