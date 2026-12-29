@@ -251,6 +251,8 @@ content:
                   - { name: label, label: Small label, type: string }
                   - { name: title, type: string }
                   - { name: text, type: text, description: Leave an empty line between paragraphs. }
+                  - { name: code_file, label: Code title (e.g. file name), type: string }
+                  - { name: code, label: Code snippet (optional), type: text }
                   - name: media
                     label: Images / clips
                     type: object
