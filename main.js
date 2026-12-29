@@ -9,7 +9,6 @@
   const safeUrl = u => /^(https?:|mailto:|\/|#|[\w.-]+\.(html|pdf))/i.test(String(u || '').trim()) ? String(u).trim() : '#';
   // **bold**, _italic_, [text](url)
   const md = s => esc(s)
-    .replace(/`([^`]+)`/g, '<code class="inl">$1</code>')
     .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
     .replace(/(^|[\s(])_(.+?)_(?=[\s.,;:!?)]|$)/g, '$1<i>$2</i>')
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${esc(safeUrl(u))}">${t}</a>`);
@@ -22,19 +21,8 @@
       : `<img src="${esc(m.image)}" alt="${esc(m.caption || '')}" loading="lazy">`;
     return `<figure class="${cls}">${inner}${m.caption ? `<figcaption>${md(m.caption)}</figcaption>` : ''}</figure>`;
   };
-  // Code snippets: small C#-flavoured highlighter, applied token by token on escaped text.
-  const CODE_RX = /(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*")|\b(public|private|protected|void|float|int|bool|string|var|new|if|else|for|foreach|in|return|null|true|false|class|override|static|using|this|out|get|set)\b|\b(\d+(?:\.\d+)?f?)\b|\b([A-Z]\w*)\b/g;
-  const highlight = src => {
-    let out = '', last = 0;
-    for (const m of src.matchAll(CODE_RX)) {
-      const cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'k' : m[4] ? 'n' : 't';
-      out += esc(src.slice(last, m.index)) + `<span class="tk-${cls}">${esc(m[0])}</span>`;
-      last = m.index + m[0].length;
-    }
-    return out + esc(src.slice(last));
-  };
-  const codeBlock = s => s.code && s.code.trim()
-    ? `<figure class="code"><figcaption class="mono">${esc(s.code_file || 'C#')}</figcaption><pre tabindex="0"><code>${highlight(s.code.replace(/\s+$/, ''))}</code></pre></figure>` : '';
+  // Component cards: a short description plus the controls a designer gets
+  const cards = xs => list(xs).length ? `<div class="parts">${list(xs).map(c => `<article class="part"><h3>${esc(c.title)}</h3><p>${md(c.text)}</p>${list(c.controls).length ? `<div class="meta">${list(c.controls).map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}</article>`).join('')}</div>` : '';
   const gallery = items => {
     const xs = list(items).filter(m => m.image || m.video);
     if (!xs.length) return '';
@@ -172,7 +160,7 @@
             <div class="pdo"><div><span class="mono">Problem</span><p>${md(d.problem)}</p></div><div><span class="mono">Decision</span><p>${md(d.decision)}</p></div><div><span class="mono">Outcome</span><p>${md(d.outcome)}</p></div></div>
           </article>`).join('') : ''}
         ${gallery(g.gallery)}
-        ${list(g.sections).map(s => `${s.label ? `<p class="label mono" style="margin-top:40px">${esc(s.label)}</p>` : ''}${s.title ? `<h2>${esc(s.title)}</h2>` : ''}${paras(s.text)}${gallery(s.media)}${codeBlock(s)}`).join('')}
+        ${list(g.sections).map(s => `${s.label ? `<p class="label mono" style="margin-top:40px">${esc(s.label)}</p>` : ''}${s.title ? `<h2>${esc(s.title)}</h2>` : ''}${paras(s.text)}${cards(s.cards)}${gallery(s.media)}`).join('')}
       </div>
       <aside class="aside">
         ${list(g.links).length ? `<h4 class="mono">Links</h4>${list(g.links).map(l => `<a href="${esc(safeUrl(l.url))}">${esc(l.label)} ↗</a>`).join('')}` : ''}

@@ -290,10 +290,10 @@
       "title": "ShadeShifter",
       "slug": "shadeshifter",
       "card_size": "normal",
-      "filters": ["team", "tech"],
+      "filters": ["team", "tech", "design"],
       "badge": "",
       "tags": ["Unity · C#", "Team of 5", "2024"],
-      "summary": "A 3D puzzle game where changing the colour of your vision physically removes objects of that colour. **I wrote about 95% of the code, including the level designers' tools.**",
+      "summary": "A 3D puzzle game where changing the colour of your vision physically removes objects of that colour. **I built the components the team used to make every level without writing code.**",
       "role_line": "",
       "cover": "/media/shadeshifter/cover.jpg",
       "has_page": true,
@@ -308,81 +308,82 @@
           { "label": "Scope", "value": "8 levels · 3 colours" },
           { "label": "Dates", "value": "Feb – Jun 2024" }
         ],
+        "overview_title": "A puzzle game built like a box of bricks",
+        "overview": "ShadeShifter's one idea is that **what you see is what exists**. Switch your vision to a colour and every object of that colour leaves the world: you walk through it, cubes fall through it, platforms stop.\n\nI programmed the game, but the goal behind the code was that **nobody else would need to**. Instead of scripting levels, I built a set of components with the logic already inside. A designer drops them into a scene, sets a few options and has a working puzzle.",
         "feature_media": { "image": "/media/shadeshifter/clip-walk-through.jpg", "video": "/media/shadeshifter/clip-walk-through.mp4", "caption": "Level 1: switch to red vision and the red wall stops existing." },
-"overview_title": "Colour as a physics switch",
-  "overview": "ShadeShifter's one idea is that **what you see is what exists**. Switch your vision to a colour and every object of that colour leaves the world: you walk through it, cubes fall through it, platforms stop.\n\nThat single rule runs through 8 levels of buttons, moving platforms, cubes you carry and jump pads, going from one colour to three. I wrote the gameplay code and the **editor tools** the team used to build the levels, and those tools are the part I'd most like to show you.",
-  "did": [
-    "Wrote **about 95% of the code**, including every mechanic: colour vision, carrying objects, buttons, platforms and jump pads.",
-    "Built **editor tools for the level designers**: a live jump trajectory preview, a colour dropdown that repaints objects in the scene, and drawn platform paths.",
-    "Designed the **core loop and mechanics**, wrote the GDD, and pitched and presented the project.",
-    "Also worked on levels, sound and UI/UX."
-  ],
-  "decisions": [
-    {
-      "title": "If you can't see it, you can't touch it",
-      "problem": "A colour filter that only changes visuals is a gimmick. The mechanic had to change what the player can actually do.",
-      "decision": "Tie visibility to physics. A hidden object moves to a layer that the player and every other object ignore, its physics freeze, and if it's a platform it stops.",
-      "outcome": "One rule the player can reason about: colour opens paths, drops objects and pauses machines."
-    },
-    {
-      "title": "Components instead of special cases",
-      "problem": "Walls, cubes, balls, buttons, platforms and jump pads all had to react to colour, and level designers had to combine them freely.",
-      "decision": "Put colour in a single component that works on any object, and let buttons call other objects through events wired up in the inspector.",
-      "outcome": "A new puzzle is a matter of placing objects, picking colours and connecting a button, with no new code."
-    }
-  ],
-  "sections": [
-    {
-      "label": "Tool 01 · Trajectory preview",
-      "title": "Tuning a jump without pressing Play",
-      "text": "Placing a jump pad by trial and error means pressing Play, jumping, missing and trying again. So I wrote a tool that draws the whole arc **inside the editor**, updating as you rotate the pad or change its force.\n\nIt steps through the jump with the same fixed timestep and gravity the physics engine uses, and the pad launches objects with **the exact vector being previewed**. The line switches itself off in Play mode: it's for the person building the level, not the player.",
-      "code_file": "TrajectoryLineCalculator.cs (excerpt)",
-      "code": "[ExecuteInEditMode]\npublic class TrajectoryLineCalculator : MonoBehaviour\n{\n    public void Update()\n    {\n        Vforce = transform.rotation * Vector3.forward * force;\n        SimulatePath(Vforce, drag);\n    }\n\n    public void SimulatePath(Vector3 forceDirection, float drag)\n    {\n        // Take physics update time and calculate drag on interval\n        float timestep = Time.fixedDeltaTime;\n        float stepDrag = 1 - drag * timestep;\n\n        // Calculate velocity and gravity change on interval\n        Vector3 velocity = forceDirection * timestep;\n        Vector3 gravity = Physics.gravity * timestep * timestep;\n        // ...\n        for (int i = 0; i < maxIterations && numSegments < maxSegmentCount; i++)\n        {\n            velocity += gravity;\n            velocity *= stepDrag;\n            position += velocity;\n            // ...\n        }\n        Draw();\n    }\n}\n\n// LaunchPadScript.cs: the pad fires with the vector you just previewed\nother.attachedRigidbody.velocity =\n    transform.GetChild(0).GetComponent<TrajectoryLineCalculator>().Vforce;",
-      "media": [
-          { "image": "/media/shadeshifter/tool-trajectories.jpg", "video": "", "caption": "Level 7 with every pad's trajectory switched on, the way level designers see it.", "wide": true },
-          { "image": "/media/shadeshifter/clip-jump-pad.jpg", "video": "/media/shadeshifter/clip-jump-pad.mp4", "caption": "A cube following the previewed arc. The line is switched on for this clip.", "wide": false },
-          { "image": "/media/shadeshifter/editor-launch-pad.jpg", "video": "", "caption": "Rotating a pad in the Unity editor.", "wide": false }
-      ]
-    },
-    {
-      "label": "Tool 02 · Coloured objects",
-      "title": "One component turns anything into a puzzle piece",
-      "text": "`ColoredObject` is the heart of the game. Add it to a wall, a cube, a ball, a button or a jump pad and it joins the colour system. It also runs **in the editor**: a custom inspector gives level designers a colour dropdown, and the object repaints itself in the scene as soon as they pick one.\n\nWhen the player switches vision, one event is broadcast and every object decides for itself whether it still exists.",
-      "code_file": "ColorSelectEditor.cs + ColoredObject.cs (excerpt)",
-      "code": "[CustomEditor(typeof(ColoredObject))]\npublic class ColorSelectEditor : Editor\n{\n    public override void OnInspectorGUI()\n    {\n        base.OnInspectorGUI();\n        ColoredObject script = (ColoredObject)target;\n\n        GUIContent arrayLabel = new GUIContent(\"Color Type\");\n        script.colorArrayIdx = EditorGUILayout.Popup(\n            arrayLabel, script.colorArrayIdx, script.colorState);\n    }\n}\n\n// ColoredObject.cs: every object listens to the same event\npublic void SetColor(string colorMode)\n{\n    // If world color matches object color deactivate object, if not reactivate it\n    if (colorMode == color)\n    {\n        ObjectSetActive(false);\n    }\n    else\n    {\n        // If object is reactivated and something is clipping, destroy\n        if (mesh.enabled == false & doesDestroy)\n        {\n            CheckNearObjectsAndDestroy();\n        }\n        ObjectSetActive(true);\n    }\n}",
-      "media": [
-          { "image": "/media/shadeshifter/clip-colours.jpg", "video": "/media/shadeshifter/clip-colours.mp4", "caption": "Level 8 through each vision: red, green, blue. In each one, that colour is gone.", "wide": true }
-      ]
-    },
-    {
-      "label": "Edge case",
-      "title": "What if something is standing where the wall was?",
-      "text": "Making objects vanish is easy. The hard part is **bringing them back**: by then, the player may have left a cube exactly where a wall is about to reappear.\n\nBefore an object returns, it checks the space it's about to fill. If it overlaps another coloured object, the movable one bursts into sparks of its own colour and **respawns where it started**, so a cube never ends up stuck inside a wall.",
-      "code_file": "ColoredObject.cs (excerpt)",
-      "code": "checkColliders = Physics.OverlapBox(\n    transform.position,\n    (transform.lossyScale - new Vector3(0.1f, 0.1f, 0.1f)) / 2,\n    transform.rotation,\n    LayerMask.GetMask(\"Default\", \"HiddenObjects\"));\n\n// ... for each overlapping coloured object:\nInstantiate(LoadPrefabFromFile(\"Prefabs/Sparks/SparksEffect\" + color),\n    transform.position, Quaternion.identity);\n\nif (rb != null & !isSphere)\n{\n    GameObject newCube = Instantiate(this.gameObject,\n        startTransformPosition, startTransformRotation,\n        GameObject.Find(\"newParent\").transform);\n}\nDestroy(this.gameObject);",
-      "media": [
-          { "image": "/media/shadeshifter/clip-reappear.jpg", "video": "/media/shadeshifter/clip-reappear.mp4", "caption": "The red door returns while a cube is inside it: sparks, and the cube goes back to its start.", "wide": true }
-      ]
-    },
-    {
-      "label": "Systems · Platforms & buttons",
-      "title": "Platforms that change their mind halfway",
-      "text": "Some platforms move only while a button is held down. If you step off mid-trip, the platform has to turn around **from exactly where it is**, not finish its route or snap back.\n\nThe fix is small: swap the two waypoints and mirror the elapsed time. A platform 30% of the way there is suddenly 70% of the way back, and the motion stays continuous. The routes are just child objects, drawn as lines in the editor so level designers can see and drag them.",
-      "code_file": "PlatformScript.cs (excerpt)",
-      "code": "if (changeDirection)\n{\n    // swap previousWaypoint and targetWaypoint ...\n\n    float distanceToWaypoint = Vector3.Distance(\n        targetWaypoint.position, previousWaypoint.position);\n    timeToWaypoint = distanceToWaypoint / speed;\n\n    changeDirection = false;\n    elapsedTime = timeToWaypoint - elapsedTime;\n}",
-      "media": [
-          { "image": "/media/shadeshifter/clip-platform.jpg", "video": "/media/shadeshifter/clip-platform.mp4", "caption": "A door in level 6 reversing halfway through its trip.", "wide": true }
-      ]
-    }
-  ],
-        "gallery": [
-          { "image": "/media/shadeshifter/level-8.jpg", "video": "", "caption": "Level 8: three colours, two floors.", "wide": false },
-          { "image": "/media/shadeshifter/level-6-green.jpg", "video": "", "caption": "Level 6 in green vision: the green wall is gone and the way through opens.", "wide": false },
-          { "image": "/media/shadeshifter/level-4.jpg", "video": "", "caption": "Level 4", "wide": false },
-          { "image": "/media/shadeshifter/level-2.jpg", "video": "", "caption": "Level 2", "wide": false }
+        "did": [
+          "Designed and built the **set of level components** the whole team used: coloured objects, buttons, platforms, jump pads and more.",
+          "Made them **show what they do while you edit**: colours repaint, jumps draw their arc and platforms draw their route.",
+          "Wrote **about 95% of the code**, including every mechanic.",
+          "Designed the **core loop and mechanics**, wrote the GDD, and pitched and presented the project. Also worked on levels, sound and UI/UX."
         ],
+        "decisions": [
+          {
+            "title": "Levels without code",
+            "problem": "We were five students building 8 levels in a few months. If every door or platform needed a programmer, I'd be the bottleneck for the whole team.",
+            "decision": "Put the logic inside reusable components with a handful of clear options, so building a level means placing and connecting pieces.",
+            "outcome": "My teammates worked on all 8 levels. Level 8, the one that uses all three colours, was put together entirely by them."
+          },
+          {
+            "title": "One colour rule for everything",
+            "problem": "Walls, floors, cubes, buttons and jump pads all had to react to colour. A special version of each would have been hard to learn and easy to break.",
+            "decision": "Make colour a single component that works on any object. Pick a colour, and hiding it, letting the player through and pausing its movement are handled for you.",
+            "outcome": "Designers learn it once and can combine it with everything else, like a jump pad that only exists outside blue vision."
+          }
+        ],
+        "sections": [
+          {
+            "label": "The toolbox",
+            "title": "Pieces a designer can pick up and use",
+            "text": "Each component handles its own logic. The designer only sees the options that matter for the puzzle.",
+            "cards": [
+              { "title": "Coloured object", "text": "Turns any wall, floor, cube or ball into part of the puzzle.", "controls": ["Colour", "Can be destroyed"] },
+              { "title": "Button", "text": "Reacts to the player or to a cube left on top. Connect it to whatever it should move, from the inspector.", "controls": ["What happens on press", "What happens on release"] },
+              { "title": "Moving platform", "text": "Follows a route made of points you drag around the scene. Doors and lifts are this same piece.", "controls": ["Route", "Speed", "Always on or by button", "Move or rotate"] },
+              { "title": "Jump pad", "text": "Launches the player or a cube, and shows where they'll land.", "controls": ["Direction", "Force"] },
+              { "title": "Ball dispenser", "text": "Drops a fresh ball each time it's triggered, so a puzzle can always be retried.", "controls": ["Which ball", "Position"] },
+              { "title": "Colour vision", "text": "Sets how many colours the player has in each level, which sets the pace of the whole game.", "controls": ["Colours available: 0 to 3"] }
+            ],
+            "media": []
+          },
+          {
+            "label": "Seeing it while you build",
+            "title": "The level answers as you edit it",
+            "text": "A tool is only easy if you can see what it's doing. Placing a jump pad by trial and error means pressing Play, jumping, missing and going back. Here, **the arc redraws as you rotate the pad or change its force**, without pressing Play once.\n\nThe same goes for colour: pick another one from the list and the object repaints in the scene straight away.",
+            "cards": [],
+            "media": [
+              { "image": "/media/shadeshifter/clip-edit-pad.jpg", "video": "/media/shadeshifter/clip-edit-pad.mp4", "caption": "Rotating a jump pad and changing its force. The arc shows where it will land.", "wide": true },
+              { "image": "/media/shadeshifter/clip-edit-colour.jpg", "video": "/media/shadeshifter/clip-edit-colour.mp4", "caption": "Changing one wall's colour.", "wide": false },
+              { "image": "/media/shadeshifter/tool-trajectories.jpg", "video": "", "caption": "Level 7, with the arcs of its jump pads showing.", "wide": false }
+            ]
+          },
+          {
+            "label": "Taking care of the details",
+            "title": "Designers don't have to think about what could go wrong",
+            "text": "Letting people combine pieces freely means they'll create situations nobody planned. The components take care of those on their own.\n\n**A wall comes back where a cube was left?** The cube bursts into sparks and returns to where it started. **A button is released halfway through a door opening?** The door turns around from exactly where it is. **A cube falls out of the level?** It comes back too.",
+            "cards": [],
+            "media": [
+              { "image": "/media/shadeshifter/clip-reappear.jpg", "video": "/media/shadeshifter/clip-reappear.mp4", "caption": "The red door returns while a cube is inside it.", "wide": false },
+              { "image": "/media/shadeshifter/clip-platform.jpg", "video": "/media/shadeshifter/clip-platform.mp4", "caption": "A door in level 6 changing direction halfway.", "wide": false }
+            ]
+          },
+          {
+            "label": "The result",
+            "title": "Eight levels from the same pieces",
+            "text": "Level 1 teaches one colour with one wall. By level 8, the player juggles three colours across two floors, with buttons, lifts, cubes and jump pads. The pieces are the same: what changes is how they're combined.",
+            "cards": [],
+            "media": [
+              { "image": "/media/shadeshifter/clip-colours.jpg", "video": "/media/shadeshifter/clip-colours.mp4", "caption": "Level 8 through red, green and blue vision. In each one, that colour is gone.", "wide": true },
+              { "image": "/media/shadeshifter/level-8.jpg", "video": "", "caption": "Level 8: three colours, two floors.", "wide": false },
+              { "image": "/media/shadeshifter/level-6-green.jpg", "video": "", "caption": "Level 6 in green vision: the green wall is gone and the way through opens.", "wide": false },
+              { "image": "/media/shadeshifter/level-4.jpg", "video": "", "caption": "Level 4", "wide": false },
+              { "image": "/media/shadeshifter/level-2.jpg", "video": "", "caption": "Level 2", "wide": false }
+            ]
+          }
+        ],
+        "gallery": [],
         "links": [],
-        "tools": ["Unity", "C#", "Custom editors", "Physics", "URP", "Cinemachine"]
+        "tools": ["Unity", "C#", "Level design tools", "Physics", "Cinemachine"]
       }
     },
     {
