@@ -174,7 +174,19 @@
 
   // ---------- behaviour ----------
   function afterRender() {
-    if (reduce) document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+    // Clips play while they are on screen; a click pauses or resumes them.
+    const clips = [...document.querySelectorAll('video')];
+    clips.forEach(v => { v.muted = true; });
+    if (reduce) clips.forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+    else {
+      const start = v => { if (!v.dataset.stopped) v.play().catch(() => { if (!v.closest('.hero')) v.controls = true; }); };
+      const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start(e.target) : e.target.pause()), { threshold: .15 });
+      clips.forEach(v => {
+        seen.observe(v);
+        v.addEventListener('canplay', () => { const r = v.getBoundingClientRect(); if (v.paused && r.bottom > 0 && r.top < innerHeight) start(v); });
+        if (!v.closest('.hero')) v.addEventListener('click', () => { if (v.controls) return; if (v.paused) { delete v.dataset.stopped; start(v); } else { v.dataset.stopped = '1'; v.pause(); } });
+      });
+    }
 
     const typed = $('.typed');
     if (typed && !reduce) {

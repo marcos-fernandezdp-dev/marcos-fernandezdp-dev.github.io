@@ -263,12 +263,12 @@
         "gallery": [
           {
             "image": "/media/vlorp/shot-b.jpg",
-            "caption": "Field level",
+            "caption": "",
             "wide": false
           },
           {
             "image": "/media/vlorp/shot-c.jpg",
-            "caption": "Inspection",
+            "caption": "",
             "wide": false
           }
         ],
@@ -310,7 +310,7 @@
         ],
         "overview_title": "The project",
         "overview": "ShadeShifter is a third-person puzzle game we made in our second year at U-tad. You play a wizard with a staff that changes the colour of your vision. When you switch to red, red walls, floors and cubes are gone until you switch back, so you can walk through them or drop things through them.\n\nI was the main programmer. Most of my work went into **components the level designers could use without programming**: they placed them in the scene, changed a few settings and the puzzle worked.",
-        "feature_media": { "image": "/media/shadeshifter/clip-walk-through.jpg", "video": "/media/shadeshifter/clip-walk-through.mp4", "caption": "Level 1. The wall is red, so it disappears in red vision." },
+        "feature_media": { "image": "/media/shadeshifter/clip-walk-through.jpg", "video": "/media/shadeshifter/clip-walk-through.mp4", "caption": "The wall is red, so it disappears in red vision." },
         "did": [
           "All the code the level designers needed: coloured objects, buttons, platforms, jump pads and the rest of the components.",
           "Previews inside the Unity editor, so they could see a jump or a platform route without playing the level.",
@@ -355,7 +355,7 @@
             "media": [
               { "image": "/media/shadeshifter/clip-edit-pad.jpg", "video": "/media/shadeshifter/clip-edit-pad.mp4", "caption": "Changing the direction and force of a jump pad.", "wide": true },
               { "image": "/media/shadeshifter/clip-edit-colour.jpg", "video": "/media/shadeshifter/clip-edit-colour.mp4", "caption": "Changing the colour of a wall.", "wide": false },
-              { "image": "/media/shadeshifter/tool-trajectories.jpg", "video": "", "caption": "Level 7 with all the jumps drawn.", "wide": false }
+              { "image": "/media/shadeshifter/tool-trajectories.jpg", "video": "", "caption": "All the jumps of a level drawn at once.", "wide": false }
             ]
           },
           {
@@ -364,8 +364,8 @@
             "text": "Some situations had to be solved in the components so the level designers didn't have to check them in every level:\n\n**A wall reappears on top of a cube.** The cube is destroyed and goes back to its starting position.\n\n**The player leaves a button while the door is still moving.** The door goes back from the point where it was.\n\n**A cube falls off the level.** It also goes back to its starting position.",
             "cards": [],
             "media": [
-              { "image": "/media/shadeshifter/clip-reappear.jpg", "video": "/media/shadeshifter/clip-reappear.mp4", "caption": "Going back to normal vision with a cube in the doorway.", "wide": false },
-              { "image": "/media/shadeshifter/clip-platform.jpg", "video": "/media/shadeshifter/clip-platform.mp4", "caption": "A door in level 6 going back halfway.", "wide": false }
+              { "image": "/media/shadeshifter/clip-reappear.jpg", "video": "/media/shadeshifter/clip-reappear.mp4", "caption": "The wall comes back and the cube is sent to its starting position.", "wide": false },
+              { "image": "/media/shadeshifter/clip-platform.jpg", "video": "/media/shadeshifter/clip-platform.mp4", "caption": "The button is released and the door goes back from where it was.", "wide": false }
             ]
           },
           {
@@ -374,11 +374,11 @@
             "text": "In the first levels you can only see in red. Green vision is added in level 6 and blue in level 8, which has two floors.",
             "cards": [],
             "media": [
-              { "image": "/media/shadeshifter/clip-colours.jpg", "video": "/media/shadeshifter/clip-colours.mp4", "caption": "Level 8 in red, green and blue vision.", "wide": true },
-              { "image": "/media/shadeshifter/level-8.jpg", "video": "", "caption": "Level 8", "wide": false },
-              { "image": "/media/shadeshifter/level-6-green.jpg", "video": "", "caption": "Level 6 in green vision", "wide": false },
-              { "image": "/media/shadeshifter/level-4.jpg", "video": "", "caption": "Level 4", "wide": false },
-              { "image": "/media/shadeshifter/level-2.jpg", "video": "", "caption": "Level 2", "wide": false }
+              { "image": "/media/shadeshifter/clip-colours.jpg", "video": "/media/shadeshifter/clip-colours.mp4", "caption": "Red, green and blue vision in the same place.", "wide": true },
+              { "image": "/media/shadeshifter/level-8.jpg", "video": "", "caption": "", "wide": false },
+              { "image": "/media/shadeshifter/level-6-green.jpg", "video": "", "caption": "", "wide": false },
+              { "image": "/media/shadeshifter/level-4.jpg", "video": "", "caption": "", "wide": false },
+              { "image": "/media/shadeshifter/level-2.jpg", "video": "", "caption": "", "wide": false }
             ]
           }
         ],
