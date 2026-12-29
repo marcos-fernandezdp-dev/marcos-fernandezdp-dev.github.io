@@ -312,17 +312,17 @@
         "overview": "ShadeShifter's one idea is that **what you see is what exists**. Switch your vision to a colour and every object of that colour leaves the world: you walk through it, cubes fall through it, platforms stop.\n\nI programmed the game, but the goal behind the code was that **nobody else would need to**. Instead of scripting levels, I built a set of components with the logic already inside. A designer drops them into a scene, sets a few options and has a working puzzle.",
         "feature_media": { "image": "/media/shadeshifter/clip-walk-through.jpg", "video": "/media/shadeshifter/clip-walk-through.mp4", "caption": "Level 1: switch to red vision and the red wall stops existing." },
         "did": [
-          "Designed and built the **set of level components** the whole team used: coloured objects, buttons, platforms, jump pads and more.",
+          "Wrote **all the code the level designers needed to work**, as a set of components they could use on their own: coloured objects, buttons, platforms, jump pads and more.",
           "Made them **show what they do while you edit**: colours repaint, jumps draw their arc and platforms draw their route.",
-          "Wrote **about 95% of the code**, including every mechanic.",
-          "Designed the **core loop and mechanics**, wrote the GDD, and pitched and presented the project. Also worked on levels, sound and UI/UX."
+          "**Supported the level designers** with the design and assembly of the levels, which they led.",
+          "Designed the **core loop and mechanics**, wrote the GDD, and pitched and presented the project. Also worked on sound and UI/UX."
         ],
         "decisions": [
           {
             "title": "Levels without code",
             "problem": "We were five students building 8 levels in a few months. If every door or platform needed a programmer, I'd be the bottleneck for the whole team.",
             "decision": "Put the logic inside reusable components with a handful of clear options, so building a level means placing and connecting pieces.",
-            "outcome": "My teammates worked on all 8 levels. Level 8, the one that uses all three colours, was put together entirely by them."
+            "outcome": "The level designers led all 8 levels and had every piece they needed to build them. I supported them with design and assembly, but no level depended on me writing code for it."
           },
           {
             "title": "One colour rule for everything",
