@@ -134,20 +134,6 @@ content:
             type: file
             options: { media: cv, extensions: [pdf] }
 
-      - name: recruiter
-        label: Recruiter 60-second summary
-        type: object
-        fields:
-          - { name: button, label: Button text, type: string }
-          - name: rows
-            label: Summary rows
-            type: object
-            list: true
-            fields:
-              - { name: label, type: string }
-              - { name: text, type: text }
-          - { name: best_project, label: Best project (its slug), type: string, description: "e.g. snackrifice" }
-
   # ------------------------------------------------------------------ PROJECTS
   - name: projects
     label: Projects
@@ -195,6 +181,7 @@ content:
             label: Card image
             type: image
             options: { media: media }
+          - { name: cover_text, label: Card text when there is no image, type: string }
           - name: has_page
             label: Has its own case-study page
             type: boolean

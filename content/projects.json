@@ -151,6 +151,45 @@
       }
     },
     {
+      "title": "My Work at Lingokids",
+      "slug": "lingokids",
+      "card_size": "featured",
+      "filters": ["team", "tech", "design"],
+      "badge": "Professional work",
+      "tags": ["Unity", "Educational games", "Jun 2026 – Now"],
+      "summary": "Educational games for kids, taken from early design to finished product, for IPs like **The Mandalorian, Sonic, Frozen, Pocoyo and Blippi**.",
+      "role_line": "**My role:** technical game design intern. Mechanics & dynamics design, code with engineering, and implementation in Unity.",
+      "cover": "",
+      "cover_text": "Lingokids",
+      "has_page": true,
+      "page": {
+        "eyebrow": "Professional work · Lingokids · 2026",
+        "hero_image": "",
+        "intro": "Since June 2026 I've been a Technical Game Design Intern at Lingokids, shipping educational games for kids.",
+        "facts": [
+          { "label": "My role", "value": "Technical Game Design Intern" },
+          { "label": "Company", "value": "Lingokids · Madrid" },
+          { "label": "Engine", "value": "Unity" },
+          { "label": "IPs", "value": "The Mandalorian, Sonic, Frozen, Pocoyo, Blippi" },
+          { "label": "Dates", "value": "Jun 2026 – Now" }
+        ],
+        "overview_title": "From first design to release",
+        "overview": "I take educational games from early design to finished product, working with **sound, art, animation, QA and engineering** to ship games that are fun and teach something.",
+        "feature_media": { "image": "", "video": "", "caption": "" },
+        "did": [
+          "Design the **mechanics and dynamics** of educational games for kids.",
+          "Handle the **technical management of other departments' assets**.",
+          "**Co-develop code with engineering** and implement the games inside **Unity**.",
+          "Keep communication, project tracking and documentation clear for every team with **Notion, Slack and GitHub**."
+        ],
+        "decisions": [],
+        "gallery": [],
+        "sections": [],
+        "links": [],
+        "tools": ["Unity", "C#", "Notion", "Slack", "GitHub"]
+      }
+    },
+    {
       "title": "Vlorp Liberation",
       "slug": "vlorp-liberation",
       "card_size": "normal",

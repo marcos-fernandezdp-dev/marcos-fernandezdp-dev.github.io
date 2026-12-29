@@ -41,10 +41,6 @@
       "label": "Game coming to Steam in December 2026"
     },
     {
-      "value": "02",
-      "label": "Big IPs shipped at Lingokids, from Sonic to The Mandalorian"
-    },
-    {
       "value": "04",
       "label": "Years designing and programming games"
     },
@@ -136,35 +132,5 @@
   },
   "cv": {
     "technical": "/cv/MarcosFernandez-CV-technical-designer.pdf"
-  },
-  "recruiter": {
-    "button": "Recruiter · 60 sec",
-    "rows": [
-      {
-        "label": "Looking for",
-        "text": "Technical game designer or game designer roles"
-      },
-      {
-        "label": "Now",
-        "text": "Technical Game Design Intern at Lingokids (since June 2026), shipping kids' games for IPs like Sonic, Frozen and The Mandalorian"
-      },
-      {
-        "label": "Shipping",
-        "text": "Snackrifice, a boss rush coming to Steam in December 2026: boss AI, combat design, co-producer"
-      },
-      {
-        "label": "Strengths",
-        "text": "Combat & AI design, Unity/C#, tools for designers, working across departments"
-      },
-      {
-        "label": "Education",
-        "text": "Game Design degree, U-tad, graduated with honours (2026)"
-      },
-      {
-        "label": "Languages",
-        "text": "Spanish, French, English"
-      }
-    ],
-    "best_project": "snackrifice"
   }
 }

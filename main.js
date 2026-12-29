@@ -67,10 +67,6 @@
         <h1>${esc(h.name_line_1)}<br>${esc(h.name_line_2)}</h1>
         <p class="role"><span class="typed" data-words="${esc(words.join('|'))}">${esc(words[0] || '')}</span><span class="caret"></span> ${esc(h.role_suffix)}</p>
         <div class="status">${list(h.status).map(s => `<div><span>${esc(s.label)}</span><strong>${esc(s.value)}</strong></div>`).join('')}</div>
-        <div class="cta">
-          <a class="btn" href="#work">▶ View my work</a>
-          <button class="btn ghost" type="button" data-open="recruiter">${esc(site.recruiter?.button || 'Recruiter · 60 sec')}</button>
-        </div>
       </div>`;
 
     $('#stats').innerHTML = `<div class="wrap">${list(site.stats).map(s => `<div class="stat"><b>${esc(s.value)}</b><span>${md(s.label)}</span></div>`).join('')}</div>`;
@@ -82,13 +78,13 @@
     const card = p => {
       const link = href(p), tag = link ? 'a' : 'article';
       return `<${tag} class="card ${p.card_size === 'featured' ? 'big' : ''} reveal" ${link ? `href="${link}"` : ''} data-tags="${esc(list(p.filters).join(' '))}">
-        <div class="thumb">${p.cover ? `<img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy">` : ''}${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ''}</div>
+        <div class="thumb">${p.cover ? `<img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy">` : `<span class="thumb-text">${esc(p.cover_text || p.title)}</span>`}${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ''}</div>
         <div class="body">
           <div class="meta">${list(p.tags).map(t => `<span>${esc(t)}</span>`).join('')}</div>
           <h3>${esc(p.title)}</h3>
           <p>${md(p.summary)}</p>
           ${p.role_line ? `<p>${md(p.role_line)}</p>` : ''}
-          ${link ? '<span class="more">Read the case study →</span>' : ''}
+          ${link ? '<span class="more">' + (list(p.page?.decisions).length ? 'Read the case study' : 'See what I do there') + ' →</span>' : ''}
         </div></${tag}>`;
     };
     const mini = p => `<article class="mini reveal" data-tags="${esc(list(p.filters).join(' '))}">
@@ -125,14 +121,6 @@
         ${site.cv?.technical ? `<a class="btn ghost" href="${esc(site.cv.technical)}">CV · Technical</a>` : ''}
         ${site.cv?.game_design ? `<a class="btn ghost" href="${esc(site.cv.game_design)}">CV · Game design</a>` : ''}
       </div>`;
-
-    const r = site.recruiter || {};
-    const best = projects.find(p => p.slug === r.best_project && p.has_page);
-    $('#recruiter .dlg-body').innerHTML = `<h3 id="rec-title">${esc(h.name_line_1)} ${esc(h.name_line_2)}</h3>
-      <dl>${list(r.rows).map(x => `<dt class="mono">${esc(x.label)}</dt><dd>${md(x.text)}</dd>`).join('')}</dl>
-      <div class="cta"><a class="btn" href="${esc(cvTech)}">Download CV</a>
-        ${c.email ? `<a class="btn ghost" href="mailto:${esc(c.email)}">Email</a>` : ''}
-        ${best ? `<a class="btn ghost" href="project.html?p=${encodeURIComponent(best.slug)}">Best project</a>` : ''}</div>`;
   }
 
   // ---------- project page ----------
@@ -209,12 +197,6 @@
       const f = b.dataset.filter;
       items.forEach(el => { el.hidden = f !== 'all' && !el.dataset.tags.split(' ').includes(f); });
     }));
-
-    document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.open)?.showModal()));
-    document.querySelectorAll('dialog').forEach(d => {
-      d.querySelector('[data-close]')?.addEventListener('click', () => d.close());
-      d.addEventListener('click', e => { if (e.target === d) d.close(); });
-    });
 
     const io = 'IntersectionObserver' in window && !reduce
       ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 })
