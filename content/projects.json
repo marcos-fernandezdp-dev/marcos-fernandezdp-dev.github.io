@@ -159,12 +159,12 @@
       "tags": ["Unity", "Educational games", "Jun 2026 – Now"],
       "summary": "Educational games for kids, taken from early design to finished product, for IPs like **The Mandalorian, Sonic, Frozen, Pocoyo and Blippi**.",
       "role_line": "**My role:** technical game design intern. Mechanics & dynamics design, code with engineering, and implementation in Unity.",
-      "cover": "",
-      "cover_text": "Lingokids",
+      "cover": "/media/lingokids/cover.jpg",
+      "cover_text": "",
       "has_page": true,
       "page": {
         "eyebrow": "Professional work · Lingokids · 2026",
-        "hero_image": "",
+        "hero_image": "/media/lingokids/cover.jpg",
         "intro": "Since June 2026 I've been a Technical Game Design Intern at Lingokids, shipping educational games for kids.",
         "facts": [
           { "label": "My role", "value": "Technical Game Design Intern" },
@@ -184,7 +184,39 @@
         ],
         "decisions": [],
         "gallery": [],
-        "sections": [],
+        "sections": [
+          {
+            "label": "Sleepwalker",
+            "title": "Rebuilding Sleepwalker for Halloween",
+            "text": "In Sleepwalker, a panda walks in its sleep and the player places objects in its way so it can reach the bed.\n\nThe original game wasn't performing well. When we had to make a Halloween version, I looked at its metrics to find where it was failing and rebuilt the game from there. I added a **level system**, designed **new levels** and added **new object interactions**.\n\nIt is now one of the most played games in Lingokids.",
+            "cards": [],
+            "media": [
+              { "image": "/media/lingokids/sleepwalker-level.jpg", "video": "/media/lingokids/sleepwalker-level.mp4", "caption": "Level 13: a spring, a ladder, a bridge and a pillow to get to the bed.", "wide": true },
+              { "image": "/media/lingokids/sleepwalker-objects.jpg", "video": "/media/lingokids/sleepwalker-objects.mp4", "caption": "The balloon carries the panda over the water and the spring bounces it over the alarm clock.", "wide": false },
+              { "image": "/media/lingokids/sleepwalker-map.jpg", "video": "/media/lingokids/sleepwalker-map.mp4", "caption": "Finishing a level unlocks the next one on the map.", "wide": false }
+            ]
+          },
+          {
+            "label": "Charge",
+            "title": "Turning Charge into an endless game",
+            "text": "Charge was a short game for two players. I remade it as an **endless game for one player**.\n\nThe player presses the lit buttons to charge Baby Bot's battery before the time runs out. Then Baby Bot skis until the battery is empty, stopping along the way to recharge. The goal is to go further than your best distance.\n\nThe difficulty goes up during the run and **adapts to how well the player is doing**. It is also among the most played games in the app.",
+            "cards": [],
+            "media": [
+              { "image": "/media/lingokids/charge-run.jpg", "video": "/media/lingokids/charge-run.mp4", "caption": "The battery runs down while Baby Bot skis. Tapping a battery on the way gives some charge back.", "wide": true },
+              { "image": "/media/lingokids/charge-buttons.jpg", "video": "/media/lingokids/charge-buttons.mp4", "caption": "Pressing the lit buttons on both sides to charge the battery.", "wide": false },
+              { "image": "/media/lingokids/charge-end.jpg", "video": "/media/lingokids/charge-end.mp4", "caption": "With no battery left, the run ends.", "wide": false }
+            ]
+          },
+          {
+            "label": "Other games",
+            "title": "Fixes and reprogramming",
+            "text": "On other games I have reprogrammed parts that weren't working well and fixed bugs.",
+            "cards": [],
+            "media": [
+              { "image": "/media/lingokids/climber.jpg", "video": "/media/lingokids/climber.mp4", "caption": "Trick or Treat Climber, a game for two players who take turns.", "wide": true }
+            ]
+          }
+        ],
         "links": [],
         "tools": ["Unity", "C#", "Notion", "Slack", "GitHub"]
       }
