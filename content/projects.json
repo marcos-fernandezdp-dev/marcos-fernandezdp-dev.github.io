@@ -200,8 +200,8 @@
           },
           {
             "label": "Charge",
-            "title": "Turning Charge into an endless game",
-            "text": "Charge was a short game for two players. I redesigned it as an **endless game for one player**.\n\nThe player presses the lit buttons to charge Baby Bot's battery before the time runs out. Then Baby Bot skis until the battery is empty, stopping along the way to recharge. The goal is to go further than your best distance.\n\nThe difficulty goes up during the run and **adapts to how well the player is doing**.\n\nI also **reprogrammed how the sound works** in the game and how each sound is triggered. I worked with the audio department to improve it, adding audio snapshots and doing several audio passes.\n\nIt was one of the top performing games on its release.",
+            "title": "Adapting Charge to its endless version",
+            "text": "Charge was a short game for two players. A senior designer redesigned and reprogrammed it as an endless game for one player. I took that design and **adapted one of the original Charge games to it**.\n\nMy main focus was the sound. I **reprogrammed how the sound works** in the game and how each sound is triggered, and worked with the audio department to improve it with audio snapshots and several audio passes.\n\nThe player presses the lit buttons to charge Baby Bot's battery before the time runs out. Then Baby Bot skis until the battery is empty, stopping along the way to recharge. The difficulty goes up during the run and adapts to how well the player is doing.\n\nIt was one of the top performing games on its release.",
             "cards": [],
             "media": [
               { "image": "/media/lingokids/charge-run.jpg", "video": "/media/lingokids/charge-run.mp4", "caption": "The battery runs down while Baby Bot skis. Tapping a battery on the way gives some charge back.", "wide": true },
