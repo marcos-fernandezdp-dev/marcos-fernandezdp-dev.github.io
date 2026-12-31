@@ -164,7 +164,8 @@
       "has_page": true,
       "page": {
         "eyebrow": "Professional work · Lingokids · 2026",
-        "hero_image": "/media/lingokids/cover.jpg",
+        "hero_image": "/media/lingokids/elliot-asleep.jpg",
+        "hero_focus": "right",
         "intro": "Since June 2026 I've been a Technical Game Design Intern at Lingokids, shipping educational games for kids.",
         "facts": [
           { "label": "My role", "value": "Technical Game Design Intern" },
@@ -189,11 +190,11 @@
           {
             "label": "Sleepwalker",
             "title": "Rebuilding Sleepwalker for Halloween",
-            "text": "In Sleepwalker, a panda walks in its sleep and the player places objects in its way so it can reach the bed.\n\nThe original game wasn't performing well. When we had to make a Halloween version, I looked at its metrics to find where it was failing and rebuilt the game from there. I added a **level system**, designed **new levels** and added **new object interactions**.\n\nIt was one of the top performing games on its release.",
+            "text": "In Sleepwalker, Elliot walks in his sleep and the player places objects in his way so he can reach the bed.\n\nThe original game wasn't performing well. When we had to make a Halloween version, I looked at its metrics to find where it was failing and rebuilt the game from there. I added a **level system**, designed **new levels** and added **new object interactions**.\n\nIt was one of the top performing games on its release.",
             "cards": [],
             "media": [
               { "image": "/media/lingokids/sleepwalker-level.jpg", "video": "/media/lingokids/sleepwalker-level.mp4", "caption": "Level 13: a spring, a ladder, a bridge and a pillow to get to the bed.", "wide": true },
-              { "image": "/media/lingokids/sleepwalker-objects.jpg", "video": "/media/lingokids/sleepwalker-objects.mp4", "caption": "The balloon carries the panda over the water and the spring bounces it over the alarm clock.", "wide": false },
+              { "image": "/media/lingokids/sleepwalker-objects.jpg", "video": "/media/lingokids/sleepwalker-objects.mp4", "caption": "The balloon carries Elliot over the water and the spring bounces him over the alarm clock.", "wide": false },
               { "image": "/media/lingokids/sleepwalker-map.jpg", "video": "/media/lingokids/sleepwalker-map.mp4", "caption": "Finishing a level unlocks the next one on the map.", "wide": false }
             ]
           },

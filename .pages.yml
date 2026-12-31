@@ -194,6 +194,10 @@ content:
                 label: Big header image
                 type: image
                 options: { media: media }
+              - name: hero_focus
+                label: Header image, part to keep visible
+                type: select
+                options: { values: [center, top, bottom, left, right] }
               - { name: intro, label: Intro under the title, type: text }
               - name: facts
                 label: Summary block (role, team, engine, dates…)

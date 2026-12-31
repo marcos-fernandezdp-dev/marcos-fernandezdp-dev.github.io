@@ -142,7 +142,7 @@
     const decisions = list(g.decisions);
     $('main').innerHTML = `
       <section class="cs-hero" style="padding:0">
-        ${g.hero_image || p.cover ? `<img src="${esc(g.hero_image || p.cover)}" alt="">` : ''}
+        ${g.hero_image || p.cover ? `<img src="${esc(g.hero_image || p.cover)}" alt=""${{ top: '50% 0', bottom: '50% 100%', left: '15% 50%', right: '85% 50%' }[g.hero_focus] ? ` style="object-position:${{ top: '50% 0', bottom: '50% 100%', left: '15% 50%', right: '85% 50%' }[g.hero_focus]}"` : ''}>` : ''}
         <div class="wrap">
           <a class="back mono" href="index.html#work">← All work</a>
           ${g.eyebrow ? `<p class="mono" style="color:#e3a487;margin:0 0 12px">${esc(g.eyebrow)}</p>` : ''}
