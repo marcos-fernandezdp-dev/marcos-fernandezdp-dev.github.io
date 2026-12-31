@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Marcos Fernández – Technical Game Designer",
-    "description": "Portfolio of Marcos Fernández, technical game designer from Madrid: combat, AI and systems design in Unity/C#. Snackrifice (Steam, Dec 2026), Lingokids."
+    "description": "Portfolio of Marcos Fernández, technical game designer from Madrid: combat, AI and systems design in Unity/C#. Snackrifice (Steam, Feb 2027), Lingokids."
   },
   "hero": {
     "eyebrow": "Player 01 · Madrid, Spain",
@@ -27,7 +27,7 @@
       },
       {
         "label": "Shipping",
-        "value": "Snackrifice · Steam, Dec 2026"
+        "value": "Snackrifice · Steam, Feb 2027"
       },
       {
         "label": "Build",
@@ -38,7 +38,7 @@
   "stats": [
     {
       "value": "01",
-      "label": "Game coming to Steam in December 2026"
+      "label": "Game coming to Steam in February 2027"
     },
     {
       "value": "04",
@@ -81,7 +81,7 @@
         "title": "Technical Designer & Gameplay Programmer",
         "where": "Extreme Fire Hazard · university indie team",
         "bullets": [
-          "Co-producer, Main Systems designer, Combat/Gameplay designer, Audio designer of **Snackrifice** (Steam, December 2026): boss and enemy AI, combat experience and progression.",
+          "Co-producer, Main Systems designer, Combat/Gameplay designer, Audio designer of **Snackrifice** (Steam, February 2027): boss and enemy AI, combat experience and progression.",
           "Main programmer and producer on **Vlorp Liberation**; built **Unity editor tools** so level designers could work without code."
         ]
       },

@@ -9,7 +9,7 @@
         "tech",
         "design"
       ],
-      "badge": "Steam · Dec 2026",
+      "badge": "Steam · Feb 2027",
       "tags": [
         "Unity",
         "Boss rush"
@@ -19,7 +19,7 @@
       "cover": "/media/snackrifice/shot-star.jpg",
       "has_page": true,
       "page": {
-        "eyebrow": "Case study 01 · Steam · December 2026",
+        "eyebrow": "Case study 01 · Steam · February 2027",
         "hero_image": "/media/snackrifice/key-art.jpg",
         "intro": "A boss rush where every fight is also a puzzle. Parry the projectiles of nine corrupted gods back at them, then turn what's left into the ingredients of a holy sandwich.",
         "facts": [
@@ -41,7 +41,7 @@
           },
           {
             "label": "Dates",
-            "value": "Feb 2025 – Dec 2026"
+            "value": "Feb 2025 – Feb 2027"
           }
         ],
         "overview_title": "A fight and a puzzle at the same time",
