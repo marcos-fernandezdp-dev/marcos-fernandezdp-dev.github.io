@@ -159,7 +159,7 @@
       "tags": ["Unity", "Educational games", "Jun 2026 – Now"],
       "summary": "Educational games for kids, taken from early design to finished product, for IPs like **The Mandalorian, Sonic, Frozen, Pocoyo and Blippi**.",
       "role_line": "**My role:** technical game design intern. Mechanics & dynamics design, code with engineering, and implementation in Unity.",
-      "cover": "/media/lingokids/cover.jpg",
+      "cover": "/media/lingokids/official-art.jpg",
       "cover_text": "",
       "has_page": true,
       "page": {
@@ -180,6 +180,7 @@
           "Design the **mechanics and dynamics** of educational games for kids.",
           "Handle the **technical management of other departments' assets**.",
           "**Co-develop code with engineering** and implement the games inside **Unity**.",
+          "**Reprogram parts of existing games** that weren't working well and fix bugs.",
           "Keep communication, project tracking and documentation clear for every team with **Notion, Slack and GitHub**."
         ],
         "decisions": [],
@@ -188,7 +189,7 @@
           {
             "label": "Sleepwalker",
             "title": "Rebuilding Sleepwalker for Halloween",
-            "text": "In Sleepwalker, a panda walks in its sleep and the player places objects in its way so it can reach the bed.\n\nThe original game wasn't performing well. When we had to make a Halloween version, I looked at its metrics to find where it was failing and rebuilt the game from there. I added a **level system**, designed **new levels** and added **new object interactions**.\n\nIt is now one of the most played games in Lingokids.",
+            "text": "In Sleepwalker, a panda walks in its sleep and the player places objects in its way so it can reach the bed.\n\nThe original game wasn't performing well. When we had to make a Halloween version, I looked at its metrics to find where it was failing and rebuilt the game from there. I added a **level system**, designed **new levels** and added **new object interactions**.\n\nIt was one of the top performing games on its release.",
             "cards": [],
             "media": [
               { "image": "/media/lingokids/sleepwalker-level.jpg", "video": "/media/lingokids/sleepwalker-level.mp4", "caption": "Level 13: a spring, a ladder, a bridge and a pillow to get to the bed.", "wide": true },
@@ -199,7 +200,7 @@
           {
             "label": "Charge",
             "title": "Turning Charge into an endless game",
-            "text": "Charge was a short game for two players. I remade it as an **endless game for one player**.\n\nThe player presses the lit buttons to charge Baby Bot's battery before the time runs out. Then Baby Bot skis until the battery is empty, stopping along the way to recharge. The goal is to go further than your best distance.\n\nThe difficulty goes up during the run and **adapts to how well the player is doing**. It is also among the most played games in the app.",
+            "text": "Charge was a short game for two players. I redesigned it as an **endless game for one player**.\n\nThe player presses the lit buttons to charge Baby Bot's battery before the time runs out. Then Baby Bot skis until the battery is empty, stopping along the way to recharge. The goal is to go further than your best distance.\n\nThe difficulty goes up during the run and **adapts to how well the player is doing**.\n\nI also **reprogrammed how the sound works** in the game and how each sound is triggered. I worked with the audio department to improve it, adding audio snapshots and doing several audio passes.\n\nIt was one of the top performing games on its release.",
             "cards": [],
             "media": [
               { "image": "/media/lingokids/charge-run.jpg", "video": "/media/lingokids/charge-run.mp4", "caption": "The battery runs down while Baby Bot skis. Tapping a battery on the way gives some charge back.", "wide": true },
@@ -208,12 +209,12 @@
             ]
           },
           {
-            "label": "Other games",
-            "title": "Fixes and reprogramming",
-            "text": "On other games I have reprogrammed parts that weren't working well and fixed bugs.",
+            "label": "Trick or Treat Climber",
+            "title": "A climbing game for two players",
+            "text": "I made this Halloween game. Two players take turns to spin a wheel, and the wheel decides which candy they have to grab next to climb to the top.",
             "cards": [],
             "media": [
-              { "image": "/media/lingokids/climber.jpg", "video": "/media/lingokids/climber.mp4", "caption": "Trick or Treat Climber, a game for two players who take turns.", "wide": true }
+              { "image": "/media/lingokids/climber.jpg", "video": "/media/lingokids/climber.mp4", "caption": "Three moments of a climb, from the first candies to the top.", "wide": true }
             ]
           }
         ],
