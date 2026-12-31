@@ -157,7 +157,7 @@
       "filters": ["team", "tech", "design"],
       "badge": "Professional work",
       "tags": ["Unity", "Educational games", "Jun 2026 – Now"],
-      "summary": "Educational games for kids, taken from early design to finished product, for IPs like **The Mandalorian, Sonic, Frozen, Pocoyo and Blippi**.",
+      "summary": "Educational games for kids, taken from early design to finished product, for IPs like **The Mandalorian, Sonic, Frozen, SuperKitties, Pocoyo and Blippi**.",
       "role_line": "**My role:** technical game design intern. Mechanics & dynamics design, code with engineering, and implementation in Unity.",
       "cover": "/media/lingokids/official-art.jpg",
       "cover_text": "",
@@ -171,7 +171,7 @@
           { "label": "My role", "value": "Technical Game Design Intern" },
           { "label": "Company", "value": "Lingokids · Madrid" },
           { "label": "Engine", "value": "Unity" },
-          { "label": "IPs", "value": "The Mandalorian, Sonic, Frozen, Pocoyo, Blippi" },
+          { "label": "IPs", "value": "The Mandalorian, Sonic, Frozen, SuperKitties, Pocoyo, Blippi" },
           { "label": "Dates", "value": "Jun 2026 – Now" }
         ],
         "overview_title": "From first design to release",
@@ -237,17 +237,18 @@
         "Team of 5",
         "2024–25"
       ],
-      "summary": "A Papers, Please-inspired game about spotting anomalies in alien DNA and behaviour. **Main programmer, technical designer and producer.**",
+      "summary": "A Papers, Please-inspired game about spotting anomalies in alien DNA and behaviour. **I did the sound design and a large part of the programming, and worked on the game loop and progression.**",
       "cover": "/media/vlorp/key-art.jpg",
       "has_page": true,
       "page": {
         "eyebrow": "Case study 02 · itch.io · 2025",
-        "hero_image": "/media/vlorp/key-art.jpg",
+        "hero_image": "/media/vlorp/header.jpg",
+        "hero_focus": "bottom",
         "intro": "A Papers, Please-inspired game about collecting endangered aliens for a zoo. Read their DNA, watch how they behave, and spot the anomalies before you abduct the wrong one.",
         "facts": [
           {
             "label": "My role",
-            "value": "Main programmer, technical designer, producer"
+            "value": "Programmer, sound designer, game designer, producer"
           },
           {
             "label": "Team",
@@ -259,52 +260,64 @@
           },
           {
             "label": "Scope",
-            "value": "15 levels · 10+ species"
+            "value": "10 species · 29 variants · 27 planets"
           },
           {
             "label": "Dates",
             "value": "Nov 2024 – Feb 2025"
           }
         ],
-        "overview_title": "An inspection game with living subjects",
-        "overview": "In _Papers, Please_ you check documents. In Vlorp Liberation you check **creatures**: each alien has DNA you can read and behaviour you can observe, and some of them are not what they seem. Between levels you return to your base, the zoo, to talk to NPCs and upgrade your ship with tools like a DNA reader and a weather changer.",
+        "overview_title": "Finding the alien that doesn't match",
+        "overview": "The player flies a ship around small planets and compares the aliens with a **bestiary** that describes each species. Some aliens have different DNA or act differently, and those are the ones to abduct. Taking a wrong one costs points.\n\nThe score becomes money for the zoo, where the aliens you caught live and where you buy upgrades for the ship.",
         "feature_media": {
-          "image": "/media/vlorp/shot-a.jpg",
-          "video": "/media/vlorp/gif-b.mp4",
-          "caption": "Observing aliens in the field.",
-          "wide": false
+          "image": "/media/vlorp/catch.jpg",
+          "video": "/media/vlorp/catch.mp4",
+          "caption": "The DNA of this Lumb is CATTACA. The bestiary says GATTACA.",
+          "wide": true
         },
         "did": [
-          "Main programmer: built the **dynamic alien AI** that drives behaviour and the anomalies the player has to detect.",
-          "Designed the **core loop and economy**, including ship upgrades, and wrote the **GDD**.",
-          "Built **Unity editor tools** so our level designers could author levels without writing code.",
-          "Acted as **producer** and keeper of the vision; also worked on sound, levels and UI/UX."
+          "Did **all the sound design** and programmed the system that plays it.",
+          "Programmed a large part of the game: the **alien AI**, the ship, the planets' gravity, the abductions, saving and the tutorial.",
+          "Built the **Unity editor tool** we used to create aliens without writing code.",
+          "Worked on the **game loop and the progression**, including the ship upgrades, and wrote the **GDD**.",
+          "Acted as **producer** of the team."
         ],
-        "decisions": [
+        "decisions": [],
+        "sections": [
           {
-            "title": "AI that's readable, not random",
-            "problem": "The whole game is about spotting anomalies. If alien behaviour felt random, players couldn't tell a real anomaly from noise.",
-            "decision": "Drive every alien with an AI built on a few clear variables, so normal behaviour is consistent and predictable and anomalies stand out against it.",
-            "outcome": "Players learn each species' \"normal\" and can make deductions instead of guesses."
+            "label": "Aliens",
+            "title": "Creating aliens without code",
+            "text": "All the aliens use the same AI. What changes is a configuration file, which I made editable from the Unity inspector. To make a variant, a designer copies the normal alien and changes one or two things, like its DNA or how it reacts to the ship.",
+            "cards": [
+              { "title": "Identity", "text": "What the player compares with the bestiary.", "controls": ["Name", "DNA", "Colour"] },
+              { "title": "Movement", "text": "How the alien moves around the planet.", "controls": ["Jump force", "Time between moves", "One direction only", "Floats"] },
+              { "title": "Reactions", "text": "What it does when it meets the ship, another species or one species in particular.", "controls": ["Fearful", "Neutral", "Aggressive"] },
+              { "title": "Events", "text": "Changes any of the above when it is sunny, raining or night.", "controls": ["Add event", "Add new behaviour"] }
+            ],
+            "media": [
+              { "image": "/media/vlorp/herds.jpg", "video": "/media/vlorp/herds.mp4", "caption": "Aliens that greet each other move as a herd for a while.", "wide": false },
+              { "image": "/media/vlorp/fight.jpg", "video": "/media/vlorp/fight.mp4", "caption": "Aggressive species attack the others.", "wide": false }
+            ]
           },
           {
-            "title": "Tools so designers don't wait for code",
-            "problem": "15 levels and 10+ species meant a lot of setup work, and level designers depended on a programmer for every change.",
-            "decision": "Build custom Unity editor tools so designers could place aliens, set up anomalies and build levels themselves.",
-            "outcome": "Level designers authored levels without code, and programming time went to systems instead of setup."
+            "label": "Sound",
+            "title": "Sound design",
+            "text": "I did the sound design of the whole game: the abduction beam, the DNA reader, the weather, the jumps and dances of the aliens, the dialogue in the zoo and the menus.\n\nI also programmed the system that plays it. Each jump sounds from the position of the alien and **changes pitch slightly every time**, so a planet full of aliens doesn't repeat the same sound.",
+            "cards": [],
+            "media": []
+          },
+          {
+            "label": "Progression",
+            "title": "The zoo and the ship upgrades",
+            "text": "Each planet gives money depending on the score and the time. The player spends it in the zoo between levels.\n\nSome upgrades make the ship or the beam faster. Others give the player **new ways to check an alien**: the DNA Analiser shows its DNA, and the Weather Warper changes the weather to see if it reacts as the bestiary says.",
+            "cards": [],
+            "media": [
+              { "image": "/media/vlorp/zoo.jpg", "video": "/media/vlorp/zoo.mp4", "caption": "", "wide": true }
+            ]
           }
         ],
         "gallery": [
-          {
-            "image": "/media/vlorp/shot-b.jpg",
-            "caption": "",
-            "wide": false
-          },
-          {
-            "image": "/media/vlorp/shot-c.jpg",
-            "caption": "",
-            "wide": false
-          }
+          { "image": "/media/vlorp/lava.jpg", "video": "/media/vlorp/lava.mp4", "caption": "", "wide": true }
         ],
         "links": [
           {
@@ -316,7 +329,8 @@
           "Unity",
           "C#",
           "Editor tools",
-          "GDD"
+          "GDD",
+          "Sound design"
         ]
       }
     },
